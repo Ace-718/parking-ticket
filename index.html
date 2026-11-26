@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parking Ticket — NYC DOT</title>
+<meta name="theme-color" content="#1b1916">
+<meta name="description" content="An editable NYC DOT parking receipt that keeps its original type and ink while you edit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%23f4efe3'/%3E%3Crect x='11' y='13' width='10' height='9' fill='%23191713'/%3E%3Crect x='26' y='15' width='27' height='4' fill='%235a2a44'/%3E%3Crect x='26' y='24' width='21' height='4' fill='%235a2a44'/%3E%3Crect x='11' y='37' width='42' height='3' fill='%234b4741'/%3E%3Crect x='11' y='46' width='11' height='7' fill='%232f7d3a'/%3E%3C/svg%3E">
+<style>
+@font-face{
+  font-family:'DotGothic16';
+  src:url('fonts/dotgothic16.woff2') format('woff2');
+  font-weight:400;font-display:block;
+}
+@font-face{
+  font-family:'SpecialElite';
+  src:url('fonts/specialelite.woff2') format('woff2');
+  font-weight:400;font-display:block;
+}
+@font-face{
+  font-family:'Oswald';
+  src:url('fonts/oswald.woff2') format('woff2');
+  font-weight:200 700;font-display:block;
+}
+
+:root{
+  --paper:#f4efe3;
+  --ink:#1b1814;
+  --purple:#5a2a44;
+  --gray:#4a4640;
+  --green:#2f7d3a;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:'Oswald',system-ui,sans-serif;
+  color:#e9e3d6;
+  background:#1b1916;
+  background-image:radial-gradient(125% 85% at 50% -12%, #35322c 0%, #1d1b18 52%, #131210 100%);
+  min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+
+/* ---------------- chrome ---------------- */
+
+.bar{
+  width:100%;max-width:700px;
+  padding:14px 18px 6px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-width:0}
+.brand-mark{
+  width:26px;height:26px;flex:none;border-radius:5px;
+  background:var(--paper);position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.2) inset;
+}
+.brand-mark::before{content:'';position:absolute;left:5px;top:5px;width:7px;height:6px;background:var(--ink)}
+.brand-mark::after{
+  content:'';position:absolute;left:14px;top:6px;right:4px;height:3px;background:var(--purple);
+  box-shadow:0 6px 0 0 rgba(90,42,68,.6), 0 12px 0 0 rgba(47,125,58,.8);
+}
+.brand-title{
+  font-size:15px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:#f1ece0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-title span{color:#8b8478;font-weight:500;letter-spacing:.05em}
+
+.tools{display:flex;gap:7px}
+
+button.tool{
+  appearance:none;
+  border:1px solid rgba(241,236,224,.16);
+  background:rgba(241,236,224,.05);
+  color:#e9e3d6;
+  font:inherit;font-size:12.5px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 11px;border-radius:8px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:background .15s,border-color .15s,transform .1s;
+  white-space:nowrap;
+}
+button.tool:hover{background:rgba(241,236,224,.12);border-color:rgba(241,236,224,.3)}
+button.tool:active{transform:translateY(1px)}
+button.tool[aria-pressed="true"]{background:rgba(241,236,224,.9);color:#1b1814;border-color:transparent}
+button.tool svg{
+  width:14px;height:14px;stroke:currentColor;fill:none;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+
+.stage{
+  flex:1;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:8px 14px 22px;gap:15px;
+}
+
+/* ---------------- the ticket ---------------- */
+
+.ticket{
+  --w:min(93vw, 600px);
+  position:relative;
+  width:var(--w);
+  font-size:calc(var(--w) / 36);
+  line-height:1.2;
+  color:var(--ink);
+  padding:1.05em 1.5em 1.5em;
+  border-radius:.06em;
+  background-color:var(--paper);
+  background-image:
+    var(--grain),
+    radial-gradient(120% 95% at 16% -14%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(95% 75% at 96% 110%, rgba(196,180,148,.4) 0%, rgba(196,180,148,0) 72%),
+    linear-gradient(177deg,#f9f4e8 0%,#f3eddf 52%,#ebe3cf 100%);
+  background-blend-mode:multiply,normal,normal,normal;
+  box-shadow:
+    0 1.9em 3.1em rgba(0,0,0,.5),
+    0 .3em .7em rgba(0,0,0,.36),
+    0 0 0 .07em rgba(255,255,255,.16) inset;
+  overflow:hidden;
+  isolation:isolate;
+}
+.ticket::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(90deg,rgba(122,106,76,.18) 0%,rgba(122,106,76,0) 3.5%,rgba(122,106,76,0) 96.5%,rgba(122,106,76,.22) 100%),
+    linear-gradient(180deg,rgba(122,106,76,.14) 0%,rgba(122,106,76,0) 5%);
+  mix-blend-mode:multiply;
+}
+
+/* header */
+.row-top{
+  display:flex;align-items:center;gap:1.15em;
+}
+.blackmark{
+  width:3.15em;height:2.62em;flex:none;background:#191713;
+  box-shadow:0 .05em .12em rgba(0,0,0,.22);
+}
+.tid{
+  display:flex;align-items:baseline;gap:.55em;
+  min-width:0;padding-left:.4em;
+}
+.tid-label{
+  font-family:'SpecialElite',monospace;
+  font-size:1.7em;letter-spacing:.005em;color:#2b271f;
+  white-space:nowrap;
+}
+.tid-value{
+  font-family:'DotGothic16',monospace;
+  font-size:2.64em;letter-spacing:.012em;color:#1e1b17;
+  white-space:nowrap;min-width:0;
+}
+
+/* expiration */
+.exp{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  column-gap:1.25em;
+  margin-top:1.02em;
+}
+.cap{
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:1.42em;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--gray);white-space:nowrap;line-height:1.05;
+  margin-bottom:.3em;
+}
+.big{
+  font-family:'DotGothic16',monospace;
+  font-size:3.78em;line-height:1;letter-spacing:.008em;
+  color:var(--purple);white-space:nowrap;
+  text-shadow:0 .01em .025em rgba(90,42,68,.26);
+}
+
+/* divider */
+.divider{position:relative;margin:1.22em 0 .62em;height:.16em;background:#221f1a}
+.divider::before{
+  content:'';position:absolute;left:1.2em;bottom:.3em;
+  width:2.15em;height:.78em;border:.155em solid #221f1a;
+}
+
+/* 4-up row */
+.grid4{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr) minmax(0,1.36fr) minmax(0,1.5fr);column-gap:.5em}
+.exp>div,.grid4>div{min-width:0}
+.grid4 .cap{font-size:1.24em;letter-spacing:.025em;margin-bottom:.2em}
+.small{
+  font-family:'DotGothic16',monospace;
+  font-size:2.24em;line-height:1.1;color:var(--purple);
+  white-space:nowrap;letter-spacing:.01em;
+  text-shadow:0 .008em .022em rgba(90,42,68,.24);
+}
+
+/* footer */
+.foot{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:1.05em;margin-top:.78em;
+}
+.dotlogo{width:7.0em;height:3.87em;flex:none;display:block}
+.foot-mid{
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:1.02em;line-height:1.22;letter-spacing:0;
+  text-transform:uppercase;color:var(--green);
+  white-space:pre-line;
+}
+.nyc311{
+  border:.14em solid #191713;padding:.12em .34em .2em;
+  text-align:center;line-height:1;color:#191713;
+}
+.nyc311 .a{
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:.72em;
+  letter-spacing:.09em;display:block;
+}
+.nyc311 .b{
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:1.85em;
+  letter-spacing:.01em;display:block;
+}
+
+/* ---------------- editing ---------------- */
+
+[contenteditable]{
+  outline:none;cursor:text;
+  border-radius:.08em;
+  transition:background .12s,box-shadow .12s;
+  -webkit-user-select:text;user-select:text;
+  min-height:1em;
+  display:inline-block;
+  max-width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+  vertical-align:baseline;
+}
+.foot-mid[contenteditable]{display:block;white-space:pre-line;overflow:visible}
+div[contenteditable]{display:block}
+div[contenteditable].small{min-height:1.1em}
+[data-l][contenteditable]{white-space:normal;overflow:visible}
+.cap[contenteditable],.tid-label[contenteditable]{white-space:normal}
+[contenteditable]:hover{background:rgba(90,42,68,.07)}
+[contenteditable]:focus{background:rgba(90,42,68,.1);box-shadow:0 0 0 .08em rgba(90,42,68,.4)}
+[contenteditable].flash{animation:flash .9s ease-out}
+@keyframes flash{0%{background:rgba(90,42,68,.32)}100%{background:rgba(90,42,68,.1)}}
+
+.ticket ::selection{background:rgba(90,42,68,.24);color:inherit}
+
+.hint{
+  display:flex;align-items:flex-start;justify-content:center;gap:7px;
+  font-size:12.5px;letter-spacing:.02em;color:#a09889;
+  max-width:min(93vw,600px);text-align:center;line-height:1.45;
+  margin:0;
+}
+.hint svg{margin-top:.2em}
+.hint svg{
+  width:13px;height:13px;stroke:#c9c0af;fill:none;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+.hint b{color:#dcd4c3;font-weight:500}
+
+.toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,14px);
+  background:#f5f0e4;color:#1b1814;
+  font-size:13.5px;font-weight:500;letter-spacing:.02em;
+  padding:10px 16px;border-radius:99px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  z-index:50;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:560px){
+  .bar{padding:12px 14px 4px}
+  .brand-title{font-size:13px}
+  button.tool{padding:7px 9px;font-size:11.5px}
+  button.tool span{display:none}
+  .stage{padding:4px 10px 18px;gap:13px}
+}
+
+@media print{
+  @page{margin:10mm}
+  body{background:#fff;color:#000;display:block;min-height:0}
+  .bar,.hint,.toast{display:none!important}
+  .stage{padding:0;display:block}
+  .ticket{--w:3.35in;font-size:calc(3.35in / 36);box-shadow:none;margin:0 auto}
+  .ticket::after{display:none}
+  [contenteditable]:hover,[contenteditable]:focus{background:transparent;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div class="brand-title">Parking Ticket <span>· NYC DOT</span></div>
+  </div>
+  <div class="tools">
+    <button class="tool" id="btn-share" type="button" title="Copy a link with these edits">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 19"/></svg>
+      <span>Share</span>
+    </button>
+    <button class="tool" id="btn-print" type="button" title="Print or save as PDF">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="1.5"/><path d="M8 17h8v4H8z"/></svg>
+      <span>Print</span>
+    </button>
+    <button class="tool" id="btn-reset" type="button" title="Back to the original ticket">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v6h6"/><path d="M3.5 9a9 9 0 1 1 .6 8"/></svg>
+      <span>Reset</span>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <article class="ticket" id="ticket" aria-label="NYC DOT parking receipt">
+    <div class="row-top">
+      <div class="blackmark" aria-hidden="true"></div>
+      <div class="tid">
+        <span class="tid-label" data-l data-k="idLabel">Ticket ID</span>
+        <span class="tid-value" data-k="id" data-base="2.64" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Ticket ID">77766</span>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div>
+        <div class="cap" data-l data-k="expTimeLabel">Expiration Time</div>
+        <div class="big" data-k="expTime" data-base="3.78" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration time">10:00 AM</div>
+      </div>
+      <div>
+        <div class="cap" data-l data-k="expDateLabel">Expiration Date</div>
+        <div class="big" data-k="expDate" data-base="3.78" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration date">11/23/26</div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="grid4">
+      <div>
+        <div class="cap" data-l data-k="areaLabel">Area</div>
+        <div class="small" data-k="area" data-base="2.24" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Area"></div>
+      </div>
+      <div>
+        <div class="cap" data-l data-k="machineLabel">Machine#</div>
+        <div class="small" data-k="machine" data-base="2.24" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Machine number">3249874</div>
+      </div>
+      <div>
+        <div class="cap" data-l data-k="amtLabel">Amt Paid</div>
+        <div class="small" data-k="amt" data-base="2.24" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Amount paid">$ 4.00</div>
+      </div>
+      <div>
+        <div class="cap" data-l data-k="startLabel">Start Time</div>
+        <div class="small" data-k="start" data-base="2.24" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Start time">07:57 AM</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <svg class="dotlogo" viewBox="0 0 152 84" role="img" aria-label="New York City DOT">
+        <rect x="2" y="2" width="148" height="80" fill="#f7f2e6" stroke="#2f7d3a" stroke-width="3.4"/>
+        <rect x="6.5" y="6.5" width="139" height="17" fill="#2f7d3a"/>
+        <text x="76" y="19.5" text-anchor="middle" fill="#f7f2e6" font-family="Oswald, sans-serif" font-weight="500" font-size="11.5" letter-spacing="0.35">NEW YORK CITY</text>
+        <rect x="12" y="30" width="40" height="45" fill="#2f7d3a"/>
+        <text x="32" y="66" text-anchor="middle" fill="#f7f2e6" font-family="Oswald, sans-serif" font-weight="600" font-size="42">D</text>
+        <text x="57" y="66" fill="#2f7d3a" font-family="Oswald, sans-serif" font-weight="600" font-size="42" letter-spacing="-1.5">OT</text>
+        <text x="127" y="58" text-anchor="middle" fill="#2f7d3a" font-family="Oswald, sans-serif" font-weight="500" font-size="9.5" letter-spacing="0.7">EST</text>
+        <text x="127" y="69" text-anchor="middle" fill="#2f7d3a" font-family="Oswald, sans-serif" font-weight="500" font-size="7" letter-spacing="0.4">1898</text>
+      </svg>
+      <div class="foot-mid" data-l data-k="foot" data-multiline spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">NYC DOT PARKING OPERATIONS
+DISPLAY ON DRIVER'S SIDE
+OF DASHBOARD
+CITY WIDE USE</div>
+      <div class="nyc311" aria-label="NYC 311">
+        <span class="a">NYC</span>
+        <span class="b">311</span>
+      </div>
+    </div>
+  </article>
+
+  <p class="hint">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+    <span>Tap any word to retype it. <b>Type and ink stay the same.</b></span>
+  </p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE = 'nyc-ticket-v1';
+  var ticket = document.getElementById('ticket');
+  var toastEl = document.getElementById('toast');
+  var fields = [].slice.call(ticket.querySelectorAll('[data-k]'));
+
+  var original = {};
+  fields.forEach(function (el) { original[el.dataset.k] = el.textContent; });
+
+  function isMulti(el) { return el.hasAttribute('data-multiline'); }
+
+  function plain(el) {
+    var t = el.innerText.replace(/\u00a0/g, ' ');
+    if (isMulti(el)) {
+      return t.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\n+|\n+$/g, '');
+    }
+    return t.replace(/\s+/g, ' ').trim();
+  }
+
+  var toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2000);
+  }
+
+  /* Long values shrink a little instead of breaking the printed layout. */
+  function fit(el) {
+    if (!el.dataset.base) return;
+    var base = parseFloat(el.dataset.base);
+    var box = el.parentElement;
+    if (!box) return;
+    el.style.fontSize = base + 'em';
+    el.scrollLeft = 0;
+    var avail = box.clientWidth;
+    if (!avail) return;
+    var size = base;
+    for (var i = 0; i < 4; i++) {
+      var need = el.scrollWidth;
+      if (need <= avail + 0.5) break;
+      size = Math.max(size * (avail / need), base * 0.42);
+      el.style.fontSize = size.toFixed(3) + 'em';
+    }
+    el.scrollLeft = 0;
+  }
+  function fitAll() { fields.forEach(fit); }
+
+  /* ---- state ---- */
+  function snapshot() {
+    var data = {};
+    fields.forEach(function (el) { data[el.dataset.k] = plain(el); });
+    return data;
+  }
+
+  function apply(data, announce) {
+    fields.forEach(function (el) {
+      var k = el.dataset.k;
+      if (!data || !(k in data)) return;
+      var v = String(data[k]);
+      if (plain(el) !== v) {
+        el.textContent = v;
+        if (announce) {
+          el.classList.remove('flash');
+          void el.offsetWidth;
+          el.classList.add('flash');
+        }
+      }
+    });
+    fitAll();
+  }
+
+  var saveTimer;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(persist, 250);
+  }
+  function persist() {
+    try { localStorage.setItem(STORE, JSON.stringify(snapshot())); } catch (e) {}
+  }
+
+  function load() {
+    if (location.hash.indexOf('#d=') === 0) {
+      try {
+        var b64 = decodeURIComponent(location.hash.slice(3))
+          .replace(/-/g, '+').replace(/_/g, '/');
+        return JSON.parse(decodeURIComponent(escape(atob(b64))));
+      } catch (e) {}
+    }
+    try {
+      var raw = localStorage.getItem(STORE);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  /* ---- share ---- */
+  function shareLink() {
+    var json = JSON.stringify(snapshot());
+    var b64 = btoa(unescape(encodeURIComponent(json)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    var url = location.origin + location.pathname + '#d=' + b64;
+
+    if (navigator.share) {
+      navigator.share({ title: 'NYC DOT parking ticket', url: url })
+        .catch(function () { copy(url, 'Link copied — open it anywhere'); });
+      return;
+    }
+    copy(url, 'Link copied — open it anywhere');
+  }
+
+  function copy(text, done) {
+    var fallback = function () {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(ok ? done : 'Copy blocked — long-press the address bar');
+      } catch (e) {
+        toast('Copy blocked — long-press the address bar');
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(done); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---- editing ---- */
+  // Paste always lands as plain text, so no outside font or colour can get in.
+  document.addEventListener('paste', function (e) {
+    var el = e.target.closest && e.target.closest('[contenteditable]');
+    if (!el) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+    text = isMulti(el) ? text.replace(/\r/g, '') : text.replace(/\s*\n\s*/g, ' ');
+    document.execCommand('insertText', false, text);
+  });
+
+  ticket.addEventListener('keydown', function (e) {
+    var el = e.target.closest && e.target.closest('[contenteditable]');
+    if (!el) return;
+    if (e.key === 'Enter' && !isMulti(el)) {
+      e.preventDefault();
+      el.blur();
+    } else if (e.key === 'Escape') {
+      el.blur();
+    }
+  });
+
+  ticket.addEventListener('input', function (e) {
+    var el = e.target.closest && e.target.closest('[contenteditable]');
+    if (!el) return;
+    var max = isMulti(el) ? 220 : 40;
+    if (el.textContent.length > max) el.textContent = el.textContent.slice(0, max);
+    fit(el);
+    save();
+  });
+
+  ticket.addEventListener('blur', function (e) {
+    var el = e.target.closest && e.target.closest('[contenteditable]');
+    if (!el) return;
+    el.classList.remove('flash');
+    el.scrollLeft = 0;
+    persist();
+  }, true);
+
+  ticket.addEventListener('touchend', function () { persist(); });
+
+  /* ---- toolbar ---- */
+  document.getElementById('btn-share').addEventListener('click', shareLink);
+  document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
+
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    if (!confirm('Reset the ticket back to the original?')) return;
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    if (location.hash) history.replaceState(null, '', location.pathname);
+    apply(original, true);
+    toast('Back to the original ticket');
+  });
+
+  /* ---- boot ---- */
+  fields.forEach(function (el) {
+    el.setAttribute('contenteditable', 'plaintext-only');
+    if (el.contentEditable !== 'plaintext-only') el.setAttribute('contenteditable', 'true');
+  });
+
+  apply(load(), false);
+  fitAll();
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  window.addEventListener('resize', fitAll);
+  window.addEventListener('beforeunload', persist);
+})();
+</script>
+</body>
+</html>
