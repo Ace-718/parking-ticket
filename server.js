@@ -8,6 +8,9 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use((req, res, next) => {
   res.setHeader('Cache-Control', 'no-cache');
+  if (req.path === '/manifest.json') {
+    res.type('application/manifest+json');
+  }
   if (/^\/(server\.js|package(-lock)?\.json|Dockerfile|default\.conf|metadata\.json|README\.md)$/i.test(req.path)) {
     return res.status(404).end();
   }
