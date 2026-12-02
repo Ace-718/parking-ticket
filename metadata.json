@@ -1,0 +1,5 @@
+{
+  "name": "Parking Ticket — NYC DOT",
+  "description": "An editable NYC DOT parking receipt that keeps its original type and ink while you edit.",
+  "requestFramePermissions": []
+}
