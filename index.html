@@ -25,12 +25,11 @@
 }
 
 :root{
-  --paper:#f4efe3;
-  --ink:#1b1814;
-  --purple:#5a2a44;
-  --gray:#4a4640;
-  --green:#2f7d3a;
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  --paper:#fcfcf7;
+  --ink:#22201d;
+  --label:#52504b;
+  --green:#4db362;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box}
@@ -64,8 +63,8 @@ body{
 }
 .brand-mark::before{content:'';position:absolute;left:5px;top:5px;width:7px;height:6px;background:var(--ink)}
 .brand-mark::after{
-  content:'';position:absolute;left:14px;top:6px;right:4px;height:3px;background:var(--purple);
-  box-shadow:0 6px 0 0 rgba(90,42,68,.6), 0 12px 0 0 rgba(47,125,58,.8);
+  content:'';position:absolute;left:14px;top:6px;right:4px;height:3px;background:var(--ink);
+  box-shadow:0 6px 0 0 rgba(34,32,29,.6), 0 12px 0 0 rgba(77,179,98,.85);
 }
 .brand-title{
   font-size:15px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
@@ -110,140 +109,453 @@ button.tool svg{
   font-size:calc(var(--w) / 36);
   line-height:1.2;
   color:var(--ink);
-  padding:1.05em 1.5em 1.5em;
-  border-radius:.06em;
+  padding:0 0 1.25em;
+  border-radius:.04em;
   background-color:var(--paper);
   background-image:
     var(--grain),
-    radial-gradient(120% 95% at 16% -14%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 60%),
-    radial-gradient(95% 75% at 96% 110%, rgba(196,180,148,.4) 0%, rgba(196,180,148,0) 72%),
-    linear-gradient(177deg,#f9f4e8 0%,#f3eddf 52%,#ebe3cf 100%);
-  background-blend-mode:multiply,normal,normal,normal;
+    linear-gradient(180deg,#fdfdf9 0%,#fbfbf5 60%,#f8f7f0 100%);
+  background-blend-mode:multiply,normal;
   box-shadow:
-    0 1.9em 3.1em rgba(0,0,0,.5),
-    0 .3em .7em rgba(0,0,0,.36),
-    0 0 0 .07em rgba(255,255,255,.16) inset;
+    0 1.8em 3.1em rgba(0,0,0,.52),
+    0 .3em .7em rgba(0,0,0,.36);
   overflow:hidden;
   isolation:isolate;
-}
-.ticket::after{
-  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:
-    linear-gradient(90deg,rgba(122,106,76,.18) 0%,rgba(122,106,76,0) 3.5%,rgba(122,106,76,0) 96.5%,rgba(122,106,76,.22) 100%),
-    linear-gradient(180deg,rgba(122,106,76,.14) 0%,rgba(122,106,76,0) 5%);
-  mix-blend-mode:multiply;
 }
 
 /* header */
 .row-top{
-  display:flex;align-items:center;gap:1.15em;
+  position:relative;
+  min-height:3.85em;
+  padding:.92em 1.4em 0 14.55em;
+  display:flex;
+  align-items:baseline;
 }
 .blackmark{
-  width:3.15em;height:2.62em;flex:none;background:#191713;
-  box-shadow:0 .05em .12em rgba(0,0,0,.22);
+  position:absolute;
+  top:0;
+  left:8.5em;
+  width:2.15em;
+  height:3.85em;
+  background:#181715;
 }
 .tid{
-  display:flex;align-items:baseline;gap:.55em;
-  min-width:0;padding-left:.4em;
+  display:flex;
+  align-items:baseline;
+  gap:.42em;
+  min-width:0;
+  width:100%;
 }
 .tid-label{
-  font-family:'SpecialElite',monospace;
-  font-size:1.7em;letter-spacing:.005em;color:#2b271f;
+  font-family:'Oswald',sans-serif;
+  font-weight:400;
+  font-size:1.68em;
+  letter-spacing:-.01em;
+  color:var(--label);
   white-space:nowrap;
 }
+.tid-val-wrap{
+  flex:1;
+  min-width:0;
+}
 .tid-value{
+  --sx:.6;
   font-family:'DotGothic16',monospace;
-  font-size:2.64em;letter-spacing:.012em;color:#1e1b17;
-  white-space:nowrap;min-width:0;
+  font-size:2.35em;
+  line-height:.95;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  white-space:nowrap;
+  display:inline-block;
+  transform:scaleX(var(--sx));
+  transform-origin:left bottom;
 }
 
 /* expiration */
 .exp{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
-  column-gap:1.25em;
-  margin-top:1.02em;
+  display:grid;
+  grid-template-columns:14.0em 11.7em;
+  column-gap:.45em;
+  padding-left:7.4em;
+  padding-right:1.4em;
+  margin-top:2.45em;
 }
 .cap{
-  font-family:'Oswald',sans-serif;font-weight:600;
-  font-size:1.42em;letter-spacing:.04em;text-transform:uppercase;
-  color:var(--gray);white-space:nowrap;line-height:1.05;
-  margin-bottom:.3em;
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:700;
+  font-size:1.03em;
+  letter-spacing:-.015em;
+  text-transform:uppercase;
+  color:var(--label);
+  white-space:nowrap;
+  line-height:1.08;
+  margin-bottom:.52em;
 }
+.exp-time .cap{padding-left:.7em}
 .big{
+  --sx:.72;
   font-family:'DotGothic16',monospace;
-  font-size:3.78em;line-height:1;letter-spacing:.008em;
-  color:var(--purple);white-space:nowrap;
-  text-shadow:0 .01em .025em rgba(90,42,68,.26);
+  font-size:4.65em;
+  line-height:.95;
+  letter-spacing:-.025em;
+  word-spacing:-.22em;
+  color:var(--ink);
+  white-space:nowrap;
+  display:inline-block;
+  transform:scaleX(var(--sx));
+  transform-origin:left top;
+}
+.exp-date .big{
+  --sx:.5;
+  letter-spacing:-.03em;
+  word-spacing:0;
 }
 
 /* divider */
-.divider{position:relative;margin:1.22em 0 .62em;height:.16em;background:#221f1a}
+.divider{
+  position:relative;
+  margin:1.72em .95em .35em 1.25em;
+  height:.58em;
+  background:#55534f;
+}
 .divider::before{
-  content:'';position:absolute;left:1.2em;bottom:.3em;
-  width:2.15em;height:.78em;border:.155em solid #221f1a;
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:100%;
+  width:4.72em;
+  height:.72em;
+  border:.13em solid #55534f;
+  border-bottom:none;
+  background:var(--paper);
 }
 
 /* 4-up row */
-.grid4{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr) minmax(0,1.36fr) minmax(0,1.5fr);column-gap:.5em}
+.grid4{
+  display:grid;
+  grid-template-columns:4.25em 7.3em 7.8em 10.85em;
+  padding:0 2.45em 0 3.35em;
+}
 .exp>div,.grid4>div{min-width:0}
-.grid4 .cap{font-size:1.24em;letter-spacing:.025em;margin-bottom:.2em}
+.grid4 .cap{
+  font-size:.94em;
+  letter-spacing:-.015em;
+  margin-bottom:.18em;
+}
+.col-machine .cap{padding-left:.5em}
+.col-amt .cap{padding-left:1.25em}
+.col-start{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  text-align:right;
+}
+.col-start-val-wrap{
+  width:calc(100% - 3.35em);
+  margin-right:3.35em;
+  display:flex;
+  justify-content:flex-end;
+}
 .small{
+  --sx:.57;
   font-family:'DotGothic16',monospace;
-  font-size:2.24em;line-height:1.1;color:var(--purple);
-  white-space:nowrap;letter-spacing:.01em;
-  text-shadow:0 .008em .022em rgba(90,42,68,.24);
+  font-size:2.48em;
+  line-height:1;
+  color:var(--ink);
+  white-space:nowrap;
+  letter-spacing:-.02em;
+  display:inline-block;
+  transform:scaleX(var(--sx));
+  transform-origin:left top;
+}
+.col-amt .small{
+  --sx:.62;
+  word-spacing:-.16em;
+}
+.col-start .small{
+  --sx:.56;
+  word-spacing:-.2em;
+  transform-origin:right top;
+}
+
+/* bitmap canvas overlay */
+.bm-field{
+  position:relative;
+  display:block;
+  width:100%;
+  cursor:pointer;
+}
+.exp .bm-field{min-height:4.65em}
+.grid4 .bm-field{min-height:2.45em}
+.bm-field.bm-inline{
+  display:inline-block;
+  vertical-align:baseline;
+}
+.bm-canvas{
+  position:absolute;
+  top:0;
+  left:0;
+  pointer-events:none;
+  display:block;
+}
+.bm-field[data-bm-align="right"] .bm-canvas{
+  left:auto;
+  right:0;
+}
+.bm-field[data-bm-align="baseline"] .bm-canvas{
+  top:auto;
+  bottom:.22em;
+}
+.bm-field.has-bm .bm-edit{
+  opacity:0;
+}
+.bm-field.use-font .bm-canvas,
+.bm-field.is-editing .bm-canvas{
+  opacity:0;
+}
+.bm-field.use-font .bm-edit,
+.bm-field.is-editing .bm-edit{
+  opacity:1;
+}
+.bm-field.use-font .bm-edit{
+  transform:none;
+  letter-spacing:normal;
+  word-spacing:normal;
+}
+.bm-field.is-selected{
+  outline:.11em dashed rgba(86,188,105,.95);
+  outline-offset:.12em;
+  border-radius:.08em;
 }
 
 /* footer */
 .foot{
-  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
-  align-items:center;gap:1.05em;margin-top:.78em;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:.42em;
+  margin:.78em 2.4em 0 1.85em;
 }
-.dotlogo{width:7.0em;height:3.87em;flex:none;display:block}
+.dotbox{
+  position:relative;
+  width:7.75em;
+  height:4.55em;
+  flex:none;
+}
+.dotlogo{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.dotlogo.has-photo .dot-letters{
+  opacity:0;
+}
+.dot-slot{
+  appearance:none;
+  position:absolute;
+  left:2.8%;
+  right:2.8%;
+  top:29.5%;
+  bottom:3.2%;
+  padding:0;
+  margin:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-radius:.06em;
+  transition:background .15s,box-shadow .15s;
+}
+@media (hover:hover){
+  .dot-slot:hover{background:rgba(86,188,105,.12)}
+}
+.dot-slot.is-selected{
+  box-shadow:0 0 0 .11em rgba(86,188,105,.95) inset;
+}
+.dot-photo{
+  width:100%;
+  height:100%;
+  display:none;
+  object-fit:contain;
+  pointer-events:none;
+}
+.dot-slot.has-photo .dot-photo{
+  display:block;
+}
+.dot-slot.cover .dot-photo{
+  object-fit:cover;
+}
 .foot-mid{
-  font-family:'Oswald',sans-serif;font-weight:600;
-  font-size:1.02em;line-height:1.22;letter-spacing:0;
-  text-transform:uppercase;color:var(--green);
-  white-space:pre-line;
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:700;
+  font-size:.93em;
+  line-height:1.18;
+  letter-spacing:-.015em;
+  text-transform:uppercase;
+  text-align:center;
+}
+.foot-line{
+  display:block;
+  color:var(--label);
+  white-space:nowrap;
+}
+.foot-line.is-green{
+  color:#56bc69;
 }
 .nyc311{
-  border:.14em solid #191713;padding:.12em .34em .2em;
-  text-align:center;line-height:1;color:#191713;
+  border:.22em solid #52504b;
+  padding:.14em .32em;
+  text-align:center;
+  line-height:1;
+  color:#52504b;
+  min-width:4.75em;
+  height:4.55em;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
 }
 .nyc311 .a{
-  font-family:'Oswald',sans-serif;font-weight:600;font-size:.72em;
-  letter-spacing:.09em;display:block;
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:700;
+  font-size:1.3em;
+  line-height:1.02;
+  letter-spacing:.01em;
+  display:block;
 }
 .nyc311 .b{
-  font-family:'Oswald',sans-serif;font-weight:600;font-size:1.85em;
-  letter-spacing:.01em;display:block;
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:700;
+  font-size:1.72em;
+  line-height:.96;
+  letter-spacing:-.02em;
+  display:block;
 }
 
 /* ---------------- editing ---------------- */
 
 [contenteditable]{
-  outline:none;cursor:text;
-  border-radius:.08em;
+  outline:none;cursor:pointer;
+  border-radius:.06em;
   transition:background .12s,box-shadow .12s;
   -webkit-user-select:text;user-select:text;
   min-height:1em;
   display:inline-block;
-  max-width:100%;
-  overflow:hidden;
   white-space:nowrap;
   vertical-align:baseline;
 }
-.foot-mid[contenteditable]{display:block;white-space:pre-line;overflow:visible}
+.foot-line[contenteditable]{display:block;white-space:normal;overflow:visible}
 div[contenteditable]{display:block}
-div[contenteditable].small{min-height:1.1em}
+div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
 [data-l][contenteditable]{white-space:normal;overflow:visible}
 .cap[contenteditable],.tid-label[contenteditable]{white-space:normal}
-[contenteditable]:hover{background:rgba(90,42,68,.07)}
-[contenteditable]:focus{background:rgba(90,42,68,.1);box-shadow:0 0 0 .08em rgba(90,42,68,.4)}
+@media (hover:hover){
+  [contenteditable]:hover{background:rgba(34,32,29,.05)}
+}
+[contenteditable].is-selected{
+  box-shadow:0 0 0 .08em rgba(86,188,105,.9);
+  background:rgba(86,188,105,.08);
+}
+[contenteditable]:focus{
+  cursor:text;
+  background:rgba(34,32,29,.08);
+  box-shadow:0 0 0 .08em rgba(34,32,29,.45);
+}
 [contenteditable].flash{animation:flash .9s ease-out}
-@keyframes flash{0%{background:rgba(90,42,68,.32)}100%{background:rgba(90,42,68,.1)}}
+@keyframes flash{0%{background:rgba(86,188,105,.28)}100%{background:transparent}}
 
-.ticket ::selection{background:rgba(90,42,68,.24);color:inherit}
+.ticket ::selection{background:rgba(86,188,105,.24);color:inherit}
+
+/* ---------------- text studio ---------------- */
+
+.studio{
+  width:min(93vw, 600px);
+  background:rgba(30,28,24,.94);
+  border:1px solid rgba(241,236,224,.16);
+  border-radius:12px;
+  padding:11px 12px;
+  box-shadow:0 16px 36px rgba(0,0,0,.48);
+  display:none;
+  flex-direction:column;
+  gap:10px;
+}
+.studio.open{display:flex}
+.studio-head{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.studio-title{
+  font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:#f1ece0;margin-right:auto;
+}
+.studio-title span{color:#8f887b;font-weight:500;margin-left:5px;letter-spacing:.04em}
+.s-btn{
+  appearance:none;
+  border:1px solid rgba(241,236,224,.18);
+  background:rgba(241,236,224,.07);
+  color:#ece6d9;
+  font-family:'Oswald',system-ui,sans-serif;
+  font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+  padding:5px 10px;border-radius:7px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  white-space:nowrap;
+  transition:background .12s,border-color .12s;
+}
+.s-btn:hover{background:rgba(241,236,224,.15);border-color:rgba(241,236,224,.32)}
+.s-btn:active{transform:translateY(1px)}
+.s-btn.primary{background:#56bc69;border-color:#56bc69;color:#111a13;font-weight:600}
+.s-btn.primary:hover{background:#66ca79}
+.s-btn.active{background:#f1ece0;color:#1b1814;border-color:transparent}
+.s-btn.icon{min-width:30px;padding:5px 8px;font-size:13px}
+
+.studio-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.studio-lbl{
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:#9c9587;min-width:46px;
+}
+.font-pills{
+  display:flex;gap:5px;flex-wrap:wrap;flex:1;
+}
+.swatch-row{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;
+}
+.swatch{
+  appearance:none;
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.22);
+  cursor:pointer;padding:0;position:relative;
+  transition:transform .1s,border-color .12s;
+}
+.swatch:hover{transform:scale(1.1)}
+.swatch.active{border-color:#f5f0e4;box-shadow:0 0 0 2px #1b1916,0 0 0 3.5px #f5f0e4}
+.color-pick{
+  width:24px;height:24px;border:1px solid rgba(241,236,224,.28);
+  border-radius:50%;padding:0;background:transparent;cursor:pointer;overflow:hidden;
+}
+.color-pick::-webkit-color-swatch-wrapper{padding:0}
+.color-pick::-webkit-color-swatch{border:none;border-radius:50%}
+
+.ctrl-group{
+  display:flex;align-items:center;gap:4px;
+}
+.studio-val{
+  font-size:12px;color:#dcd4c3;min-width:36px;text-align:center;font-variant-numeric:tabular-nums;
+}
+.bright-wrap{
+  display:flex;align-items:center;gap:5px;flex:1;min-width:155px;
+}
+.bright-slider{
+  flex:1;accent-color:#56bc69;min-width:60px;height:4px;cursor:pointer;
+}
+.studio-sep{
+  width:1px;height:20px;background:rgba(241,236,224,.14);margin:0 2px;
+}
+.studio-panel{display:flex;flex-direction:column;gap:9px}
+.studio-panel[hidden]{display:none}
 
 .hint{
   display:flex;align-items:flex-start;justify-content:center;gap:7px;
@@ -280,10 +592,10 @@ div[contenteditable].small{min-height:1.1em}
 @media print{
   @page{margin:10mm}
   body{background:#fff;color:#000;display:block;min-height:0}
-  .bar,.hint,.toast{display:none!important}
+  .bar,.studio,.hint,.toast{display:none!important}
   .stage{padding:0;display:block}
   .ticket{--w:3.35in;font-size:calc(3.35in / 36);box-shadow:none;margin:0 auto}
-  .ticket::after{display:none}
+  .bm-field.is-selected,[contenteditable].is-selected,.dot-slot.is-selected{outline:none!important;box-shadow:none!important;background:transparent!important}
   [contenteditable]:hover,[contenteditable]:focus{background:transparent;box-shadow:none}
 }
 </style>
@@ -317,67 +629,173 @@ div[contenteditable].small{min-height:1.1em}
       <div class="blackmark" aria-hidden="true"></div>
       <div class="tid">
         <span class="tid-label" data-l data-k="idLabel">Ticket ID</span>
-        <span class="tid-value" data-k="id" data-base="2.64" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Ticket ID">77766</span>
+        <div class="tid-val-wrap bm-field bm-inline" data-bm-align="baseline" data-bm-aspect="3.25" data-bm-height="2.25">
+          <canvas class="bm-canvas" aria-hidden="true"></canvas>
+          <span class="tid-value bm-edit" data-k="id" data-base="2.35" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Ticket ID">77766</span>
+        </div>
       </div>
     </div>
 
     <div class="exp">
-      <div>
+      <div class="exp-time">
         <div class="cap" data-l data-k="expTimeLabel">Expiration Time</div>
-        <div class="big" data-k="expTime" data-base="3.78" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration time">10:00 AM</div>
+        <div class="bm-field" data-bm-align="left" data-bm-aspect="2.96" data-bm-height="4.65">
+          <canvas class="bm-canvas" aria-hidden="true"></canvas>
+          <div class="big bm-edit" data-k="expTime" data-base="4.65" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration time">10:00 AM</div>
+        </div>
       </div>
-      <div>
+      <div class="exp-date">
         <div class="cap" data-l data-k="expDateLabel">Expiration Date</div>
-        <div class="big" data-k="expDate" data-base="3.78" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration date">11/23/26</div>
+        <div class="bm-field" data-bm-align="left" data-bm-aspect="4.62" data-bm-height="4.65">
+          <canvas class="bm-canvas" aria-hidden="true"></canvas>
+          <div class="big bm-edit" data-k="expDate" data-base="4.65" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration date">11/23/26</div>
+        </div>
       </div>
     </div>
 
     <div class="divider" aria-hidden="true"></div>
 
     <div class="grid4">
-      <div>
+      <div class="col-area">
         <div class="cap" data-l data-k="areaLabel">Area</div>
-        <div class="small" data-k="area" data-base="2.24" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Area"></div>
+        <div class="bm-field" data-bm-align="left" data-bm-aspect="3.1" data-bm-height="2.45">
+          <canvas class="bm-canvas" aria-hidden="true"></canvas>
+          <div class="small bm-edit" data-k="area" data-base="2.48" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Area"></div>
+        </div>
       </div>
-      <div>
+      <div class="col-machine">
         <div class="cap" data-l data-k="machineLabel">Machine#</div>
-        <div class="small" data-k="machine" data-base="2.24" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Machine number">3249874</div>
+        <div class="bm-field" data-bm-align="left" data-bm-aspect="3.25" data-bm-height="2.45">
+          <canvas class="bm-canvas" aria-hidden="true"></canvas>
+          <div class="small bm-edit" data-k="machine" data-base="2.48" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Machine number">3249874</div>
+        </div>
       </div>
-      <div>
+      <div class="col-amt">
         <div class="cap" data-l data-k="amtLabel">Amt Paid</div>
-        <div class="small" data-k="amt" data-base="2.24" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Amount paid">$ 4.00</div>
+        <div class="bm-field" data-bm-align="left" data-bm-aspect="2.85" data-bm-height="2.45">
+          <canvas class="bm-canvas" aria-hidden="true"></canvas>
+          <div class="small bm-edit" data-k="amt" data-base="2.48" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Amount paid">$ 4.00</div>
+        </div>
       </div>
-      <div>
+      <div class="col-start">
         <div class="cap" data-l data-k="startLabel">Start Time</div>
-        <div class="small" data-k="start" data-base="2.24" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Start time">07:57 AM</div>
+        <div class="col-start-val-wrap bm-field" data-bm-align="right" data-bm-aspect="3.2" data-bm-height="2.45">
+          <canvas class="bm-canvas" aria-hidden="true"></canvas>
+          <div class="small bm-edit" data-k="start" data-base="2.48" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Start time">07:57 AM</div>
+        </div>
       </div>
     </div>
 
     <div class="foot">
-      <svg class="dotlogo" viewBox="0 0 152 84" role="img" aria-label="New York City DOT">
-        <rect x="2" y="2" width="148" height="80" fill="#f7f2e6" stroke="#2f7d3a" stroke-width="3.4"/>
-        <rect x="6.5" y="6.5" width="139" height="17" fill="#2f7d3a"/>
-        <text x="76" y="19.5" text-anchor="middle" fill="#f7f2e6" font-family="Oswald, sans-serif" font-weight="500" font-size="11.5" letter-spacing="0.35">NEW YORK CITY</text>
-        <rect x="12" y="30" width="40" height="45" fill="#2f7d3a"/>
-        <text x="32" y="66" text-anchor="middle" fill="#f7f2e6" font-family="Oswald, sans-serif" font-weight="600" font-size="42">D</text>
-        <text x="57" y="66" fill="#2f7d3a" font-family="Oswald, sans-serif" font-weight="600" font-size="42" letter-spacing="-1.5">OT</text>
-        <text x="127" y="58" text-anchor="middle" fill="#2f7d3a" font-family="Oswald, sans-serif" font-weight="500" font-size="9.5" letter-spacing="0.7">EST</text>
-        <text x="127" y="69" text-anchor="middle" fill="#2f7d3a" font-family="Oswald, sans-serif" font-weight="500" font-size="7" letter-spacing="0.4">1898</text>
-      </svg>
-      <div class="foot-mid" data-l data-k="foot" data-multiline spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">NYC DOT PARKING OPERATIONS
-DISPLAY ON DRIVER'S SIDE
-OF DASHBOARD
-CITY WIDE USE</div>
+      <div class="dotbox">
+        <svg class="dotlogo" id="dotlogo" viewBox="0 0 154 90" role="img" aria-label="New York City DOT">
+          <defs>
+            <mask id="dot-stripes">
+              <rect width="154" height="90" fill="#fff"/>
+              <rect x="0" y="34.0" width="154" height="2.7" fill="#000"/>
+              <rect x="0" y="43.8" width="154" height="2.7" fill="#000"/>
+              <rect x="0" y="53.6" width="154" height="2.7" fill="#000"/>
+              <rect x="0" y="63.4" width="154" height="2.7" fill="#000"/>
+              <rect x="0" y="73.2" width="154" height="2.7" fill="#000"/>
+            </mask>
+          </defs>
+          <rect x="1.5" y="1.5" width="151" height="87" fill="none" stroke="#52504b" stroke-width="2.2"/>
+          <text x="77" y="19.5" text-anchor="middle" fill="#52504b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" textLength="138" lengthAdjust="spacingAndGlyphs">NEW YORK CITY</text>
+          <line x1="1.5" y1="24.5" x2="152.5" y2="24.5" stroke="#181715" stroke-width="2.2"/>
+          <g class="dot-letters" mask="url(#dot-stripes)" fill="#56bc69" fill-rule="evenodd">
+            <path d="M 8 28.5 H 26 C 43 28.5 52 38 52 55.5 C 52 73 43 83 26 83 H 8 Z M 22 44.5 V 66 H 27 C 30 66 32 62 32 55.5 C 32 49 30 44.5 27 44.5 Z"/>
+            <path d="M 77.5 28.5 C 92 28.5 100 37 100 55.5 C 100 74 92 83 77.5 83 C 63 83 55 74 55 55.5 C 55 37 63 28.5 77.5 28.5 Z M 77.5 44.5 C 74 44.5 73 49 73 55.5 C 73 62 74 66 77.5 66 C 81 66 82 62 82 55.5 C 82 49 81 44.5 77.5 44.5 Z"/>
+            <path d="M 101 28.5 H 146 V 44.5 H 132 V 83 H 115 V 44.5 H 101 Z"/>
+          </g>
+        </svg>
+        <button class="dot-slot" id="dot-slot" type="button" title="Tap to replace DOT with a photo from your device" aria-label="Replace DOT logo with a picture">
+          <img class="dot-photo" id="dot-photo" alt="Custom DOT emblem">
+        </button>
+        <input type="file" id="dot-file" accept="image/*" hidden>
+      </div>
+      <div class="foot-mid">
+        <span class="foot-line is-green" data-l data-k="foot1" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">NYC DOT PARKING OPERATIONS</span>
+        <span class="foot-line" data-l data-k="foot2" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">DISPLAY ON DRIVER'S SIDE</span>
+        <span class="foot-line" data-l data-k="foot3" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">OF DASHBOARD</span>
+        <span class="foot-line is-green" data-l data-k="foot4" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">CITY WIDE USE</span>
+      </div>
       <div class="nyc311" aria-label="NYC 311">
-        <span class="a">NYC</span>
-        <span class="b">311</span>
+        <span class="a" data-l data-k="nycLabel" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">NYC</span>
+        <span class="b" data-l data-k="nycNum" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">311</span>
       </div>
     </div>
   </article>
 
+  <section class="studio" id="studio" aria-label="Text and image formatting controls">
+    <div class="studio-head">
+      <div class="studio-title" id="studio-title">Text <span>Selected</span></div>
+      <button class="s-btn primary" id="st-edit" type="button">Edit Text</button>
+      <button class="s-btn" id="st-reset-field" type="button">Reset Style</button>
+      <button class="s-btn icon" id="st-close" type="button" aria-label="Close formatting bar">✕</button>
+    </div>
+
+    <div class="studio-panel" id="studio-text-panel">
+      <div class="studio-row">
+        <span class="studio-lbl">Font</span>
+        <div class="font-pills" id="st-fonts">
+          <button class="s-btn" type="button" data-font="receipt">Thermal</button>
+          <button class="s-btn" type="button" data-font="DotGothic16">Dot Matrix</button>
+          <button class="s-btn" type="button" data-font="Oswald">Condensed</button>
+          <button class="s-btn" type="button" data-font="SpecialElite">Typewriter</button>
+          <button class="s-btn" type="button" data-font="sans">Sans Bold</button>
+          <button class="s-btn" type="button" data-font="mono">Mono</button>
+        </div>
+      </div>
+
+      <div class="studio-row">
+        <span class="studio-lbl">Color</span>
+        <div class="swatch-row" id="st-colors">
+          <button class="swatch" type="button" data-color="#22201d" style="background:#22201d" title="Thermal Black"></button>
+          <button class="swatch" type="button" data-color="#52504b" style="background:#52504b" title="Receipt Gray"></button>
+          <button class="swatch" type="button" data-color="#56bc69" style="background:#56bc69" title="DOT Green"></button>
+          <button class="swatch" type="button" data-color="#5a2a44" style="background:#5a2a44" title="Plum Ink"></button>
+          <button class="swatch" type="button" data-color="#1d4ed8" style="background:#1d4ed8" title="Blue Ink"></button>
+          <button class="swatch" type="button" data-color="#b91c1c" style="background:#b91c1c" title="Red Ink"></button>
+          <input class="color-pick" id="st-color-pick" type="color" value="#22201d" title="Pick custom color">
+        </div>
+        <div class="bright-wrap">
+          <button class="s-btn" id="st-darker" type="button" title="Make color darker">Darker</button>
+          <input class="bright-slider" id="st-bright" type="range" min="-65" max="75" step="5" value="0" aria-label="Color brightness">
+          <button class="s-btn" id="st-brighter" type="button" title="Make color brighter">Brighter</button>
+        </div>
+      </div>
+
+      <div class="studio-row">
+        <span class="studio-lbl">Size</span>
+        <div class="ctrl-group">
+          <button class="s-btn icon" id="st-smaller" type="button" aria-label="Decrease text size">A−</button>
+          <span class="studio-val" id="st-size-val">100%</span>
+          <button class="s-btn icon" id="st-bigger" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <span class="studio-sep" aria-hidden="true"></span>
+        <span class="studio-lbl" style="min-width:36px">Move</span>
+        <div class="ctrl-group">
+          <button class="s-btn icon" id="st-left" type="button" aria-label="Move text left">←</button>
+          <button class="s-btn icon" id="st-up" type="button" aria-label="Move text up">↑</button>
+          <button class="s-btn icon" id="st-down" type="button" aria-label="Move text down">↓</button>
+          <button class="s-btn icon" id="st-right" type="button" aria-label="Move text right">→</button>
+          <button class="s-btn" id="st-center" type="button" title="Reset position">Center</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-panel" id="studio-photo-panel" hidden>
+      <div class="studio-row">
+        <button class="s-btn primary" id="st-photo-pick" type="button">Choose Photo</button>
+        <button class="s-btn" id="st-photo-fit" type="button">Fit: Contain</button>
+        <button class="s-btn" id="st-photo-clear" type="button">Restore DOT</button>
+      </div>
+    </div>
+  </section>
+
   <p class="hint">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-    <span>Tap any word to retype it. <b>Type and ink stay the same.</b></span>
+    <span>Tap any text to pick font, color, size, or position before typing. <b>Tap DOT to add a photo.</b></span>
   </p>
 </main>
 
@@ -390,10 +808,147 @@ CITY WIDE USE</div>
   var STORE = 'nyc-ticket-v1';
   var ticket = document.getElementById('ticket');
   var toastEl = document.getElementById('toast');
+  var studio = document.getElementById('studio');
+  var studioTitle = document.getElementById('studio-title');
+  var textPanel = document.getElementById('studio-text-panel');
+  var photoPanel = document.getElementById('studio-photo-panel');
+  var btnEdit = document.getElementById('st-edit');
+  var btnResetField = document.getElementById('st-reset-field');
+  var btnClose = document.getElementById('st-close');
+  var fontPills = [].slice.call(document.querySelectorAll('#st-fonts [data-font]'));
+  var colorSwatches = [].slice.call(document.querySelectorAll('#st-colors [data-color]'));
+  var colorPick = document.getElementById('st-color-pick');
+  var brightSlider = document.getElementById('st-bright');
+  var sizeVal = document.getElementById('st-size-val');
+  var dotLogo = document.getElementById('dotlogo');
+  var dotSlot = document.getElementById('dot-slot');
+  var dotPhoto = document.getElementById('dot-photo');
+  var dotFile = document.getElementById('dot-file');
+  var btnPhotoFit = document.getElementById('st-photo-fit');
+
   var fields = [].slice.call(ticket.querySelectorAll('[data-k]'));
+  var bmFields = [].slice.call(ticket.querySelectorAll('.bm-field'));
+
+  var FIELD_NAMES = {
+    idLabel: 'Ticket ID Label',
+    id: 'Ticket ID',
+    expTimeLabel: 'Exp. Time Label',
+    expTime: 'Expiration Time',
+    expDateLabel: 'Exp. Date Label',
+    expDate: 'Expiration Date',
+    areaLabel: 'Area Label',
+    area: 'Area',
+    machineLabel: 'Machine# Label',
+    machine: 'Machine #',
+    amtLabel: 'Amt Paid Label',
+    amt: 'Amt Paid',
+    startLabel: 'Start Time Label',
+    start: 'Start Time',
+    foot1: 'Footer Line 1',
+    foot2: 'Footer Line 2',
+    foot3: 'Footer Line 3',
+    foot4: 'Footer Line 4',
+    nycLabel: 'NYC Label',
+    nycNum: '311 Number'
+  };
+
+  var FONT_MAP = {
+    receipt: '',
+    DotGothic16: "'DotGothic16', monospace",
+    Oswald: "'Oswald', sans-serif",
+    SpecialElite: "'SpecialElite', monospace",
+    sans: "'Helvetica Neue', Helvetica, Arial, sans-serif",
+    mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  };
 
   var original = {};
-  fields.forEach(function (el) { original[el.dataset.k] = el.textContent; });
+  var defaults = {};
+  var fieldStyles = {};
+  var dotImgData = '';
+  var dotImgFit = 'contain';
+  var selectedKey = null;
+  var photoSelected = false;
+
+  (function captureDefaults() {
+    fields.forEach(function (el) {
+      var k = el.dataset.k;
+      original[k] = el.textContent;
+      var isBm = !!el.closest('.bm-field');
+      var baseColor = isBm ? '#22201d' : (el.classList.contains('is-green') ? '#56bc69' : '#52504b');
+      var baseFont = isBm ? 'receipt' : (k === 'idLabel' ? 'Oswald' : 'sans');
+      var parentPx = parseFloat(getComputedStyle(el.parentElement).fontSize) || 16;
+      var fbase = parseFloat(getComputedStyle(el).fontSize) / parentPx;
+      defaults[k] = {
+        isBm: isBm,
+        font: baseFont,
+        color: baseColor,
+        fbase: fbase
+      };
+    });
+  })();
+
+  function getField(k) {
+    for (var i = 0; i < fields.length; i++) {
+      if (fields[i].dataset.k === k) return fields[i];
+    }
+    return null;
+  }
+
+  function getStyle(k) {
+    var def = defaults[k];
+    var s = fieldStyles[k] || {};
+    return {
+      font: s.font || def.font,
+      color: s.color || def.color,
+      bright: typeof s.bright === 'number' ? s.bright : 0,
+      size: typeof s.size === 'number' ? s.size : 1,
+      dx: typeof s.dx === 'number' ? s.dx : 0,
+      dy: typeof s.dy === 'number' ? s.dy : 0
+    };
+  }
+
+  function setStyle(k, patch) {
+    var def = defaults[k];
+    var cur = getStyle(k);
+    var next = {
+      font: 'font' in patch ? patch.font : cur.font,
+      color: 'color' in patch ? patch.color : cur.color,
+      bright: 'bright' in patch ? patch.bright : cur.bright,
+      size: 'size' in patch ? patch.size : cur.size,
+      dx: 'dx' in patch ? patch.dx : cur.dx,
+      dy: 'dy' in patch ? patch.dy : cur.dy
+    };
+    var clean = {};
+    if (next.font !== def.font) clean.font = next.font;
+    if (next.color.toLowerCase() !== def.color.toLowerCase()) clean.color = next.color;
+    if (next.bright !== 0) clean.bright = next.bright;
+    if (Math.abs(next.size - 1) > 0.005) clean.size = Math.round(next.size * 100) / 100;
+    if (Math.abs(next.dx) > 0.005) clean.dx = Math.round(next.dx * 100) / 100;
+    if (Math.abs(next.dy) > 0.005) clean.dy = Math.round(next.dy * 100) / 100;
+    if (Object.keys(clean).length) fieldStyles[k] = clean;
+    else delete fieldStyles[k];
+  }
+
+  function adjustHex(hex, bright) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return { css: '#22201d', r: 34, g: 32, b: 29 };
+    var n = parseInt(m[1], 16);
+    var r = (n >> 16) & 255;
+    var g = (n >> 8) & 255;
+    var b = n & 255;
+    if (bright < 0) {
+      var f = Math.max(0, 1 + bright / 70);
+      r = Math.round(r * f);
+      g = Math.round(g * f);
+      b = Math.round(b * f);
+    } else if (bright > 0) {
+      var t = Math.min(0.92, bright / 85);
+      r = Math.round(r + (255 - r) * t);
+      g = Math.round(g + (255 - g) * t);
+      b = Math.round(b + (255 - b) * t);
+    }
+    return { css: 'rgb(' + r + ',' + g + ',' + b + ')', r: r, g: g, b: b };
+  }
 
   function isMulti(el) { return el.hasAttribute('data-multiline'); }
 
@@ -413,35 +968,397 @@ CITY WIDE USE</div>
     toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2000);
   }
 
+  /* ---- high-DPI thermal bitmap glyph renderer ---- */
+  var GLYPHS = {
+    '0': ['01110','10001','10011','10101','10101','11001','11001','10001','01110'],
+    '1': ['00100','01100','10100','00100','00100','00100','00100','00100','11111'],
+    '2': ['01110','10001','00001','00001','00110','01000','10000','10000','11111'],
+    '3': ['01110','10001','00001','00001','00110','00001','00001','10001','01110'],
+    '4': ['00010','00110','01010','10010','10010','11111','00010','00010','00010'],
+    '5': ['11111','10000','10000','11110','00001','00001','00001','10001','01110'],
+    '6': ['01110','10001','10000','10000','11110','10001','10001','10001','01110'],
+    '7': ['11111','00001','00001','00010','00010','00100','00100','00100','00100'],
+    '8': ['01110','10001','10001','10001','01110','10001','10001','10001','01110'],
+    '9': ['01110','10001','10001','10001','01111','00001','00001','10001','01110'],
+    'A': ['01110','10001','10001','10001','10001','11111','10001','10001','10001'],
+    'B': ['11110','10001','10001','10001','11110','10001','10001','10001','11110'],
+    'C': ['01110','10001','10000','10000','10000','10000','10000','10001','01110'],
+    'D': ['11100','10010','10001','10001','10001','10001','10001','10010','11100'],
+    'E': ['11111','10000','10000','10000','11110','10000','10000','10000','11111'],
+    'F': ['11111','10000','10000','10000','11110','10000','10000','10000','10000'],
+    'G': ['01110','10001','10000','10000','10111','10001','10001','10001','01110'],
+    'H': ['10001','10001','10001','10001','11111','10001','10001','10001','10001'],
+    'I': ['11111','00100','00100','00100','00100','00100','00100','00100','11111'],
+    'J': ['00111','00010','00010','00010','00010','00010','10010','10010','01100'],
+    'K': ['10001','10010','10100','11000','11000','10100','10010','10001','10001'],
+    'L': ['10000','10000','10000','10000','10000','10000','10000','10000','11111'],
+    'M': ['10001','11011','11011','10101','10101','10001','10001','10001','10001'],
+    'N': ['10001','11001','11001','10101','10101','10011','10011','10001','10001'],
+    'O': ['01110','10001','10001','10001','10001','10001','10001','10001','01110'],
+    'P': ['11110','10001','10001','10001','11110','10000','10000','10000','10000'],
+    'Q': ['01110','10001','10001','10001','10001','10001','10101','10010','01101'],
+    'R': ['11110','10001','10001','10001','11110','10100','10010','10001','10001'],
+    'S': ['01110','10001','10000','10000','01110','00001','00001','10001','01110'],
+    'T': ['11111','00100','00100','00100','00100','00100','00100','00100','00100'],
+    'U': ['10001','10001','10001','10001','10001','10001','10001','10001','01110'],
+    'V': ['10001','10001','10001','10001','10001','10001','01010','01010','00100'],
+    'W': ['10001','10001','10001','10001','10101','10101','11011','11011','10001'],
+    'X': ['10001','10001','01010','01010','00100','01010','01010','10001','10001'],
+    'Y': ['10001','10001','10001','01010','00100','00100','00100','00100','00100'],
+    'Z': ['11111','00001','00010','00010','00100','01000','01000','10000','11111'],
+    '$': ['00100','01111','10100','10100','01110','00101','00101','11110','00100'],
+    '/': ['001','001','001','010','010','010','100','100','100'],
+    ':': ['00','00','11','11','00','11','11','00','00'],
+    '.': ['00','00','00','00','00','00','00','11','11'],
+    ',': ['00','00','00','00','00','00','01','01','10'],
+    '-': ['00000','00000','00000','00000','11111','00000','00000','00000','00000'],
+    '+': ['00000','00000','00100','00100','11111','00100','00100','00000','00000'],
+    '#': ['01010','01010','11111','01010','01010','11111','01010','01010','00000'],
+    '%': ['11001','11001','00010','00010','00100','01000','01000','10011','10011'],
+    '(': ['010','100','100','100','100','100','100','100','010'],
+    ')': ['010','001','001','001','001','001','001','001','010'],
+    '!': ['1','1','1','1','1','1','0','1','1'],
+    '?': ['01110','10001','00001','00010','00100','00100','00000','00100','00100'],
+    ' ': ['00','00','00','00','00','00','00','00','00']
+  };
+
+  function renderBitmap(fieldEl) {
+    var canvas = fieldEl.querySelector('.bm-canvas');
+    var editEl = fieldEl.querySelector('.bm-edit');
+    if (!canvas || !editEl) return;
+
+    var k = editEl.dataset.k;
+    var st = getStyle(k);
+    if (st.font !== 'receipt') {
+      fieldEl.classList.add('use-font');
+      fieldEl.classList.remove('has-bm');
+      canvas.width = 0;
+      canvas.height = 0;
+      return;
+    }
+    fieldEl.classList.remove('use-font');
+
+    var text = plain(editEl).toUpperCase();
+    var emPx = parseFloat(getComputedStyle(ticket).fontSize) || 16;
+    var hEm = parseFloat(fieldEl.dataset.bmHeight) || 2.45;
+    var aspect = parseFloat(fieldEl.dataset.bmAspect) || 3.0;
+    var targetH = Math.max(10, hEm * emPx * st.size);
+    var availW = fieldEl.clientWidth || (targetH * 6);
+
+    if (!text) {
+      fieldEl.classList.remove('has-bm');
+      canvas.width = 0;
+      canvas.height = 0;
+      return;
+    }
+
+    var rows = 9;
+    var gapCols = 1.1;
+    var totalCols = 0;
+    for (var i = 0; i < text.length; i++) {
+      var g = GLYPHS[text[i]] || GLYPHS[' '];
+      totalCols += g[0].length;
+      if (i < text.length - 1) totalCols += gapCols;
+    }
+
+    var ph = targetH / rows;
+    var pw = (targetH / aspect) / 5;
+    var rawW = totalCols * pw;
+    if (rawW > availW && availW > 0 && st.size <= 1.01) {
+      var shrink = availW / rawW;
+      pw *= shrink;
+      if (shrink < 0.72) ph *= (shrink / 0.72);
+      rawW = availW;
+    }
+    var drawH = rows * ph;
+
+    var dpr = Math.max(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.ceil(rawW * dpr);
+    canvas.height = Math.ceil(drawH * dpr);
+    canvas.style.width = rawW.toFixed(2) + 'px';
+    canvas.style.height = drawH.toFixed(2) + 'px';
+
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, rawW, drawH);
+
+    var rgb = adjustHex(st.color, st.bright);
+    var bleed = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.22)';
+
+    var curCol = 0;
+    for (var ci = 0; ci < text.length; ci++) {
+      var glyph = GLYPHS[text[ci]] || GLYPHS[' '];
+      var cols = glyph[0].length;
+      for (var r = 0; r < rows; r++) {
+        var rowStr = glyph[r];
+        for (var c = 0; c < cols; c++) {
+          if (rowStr[c] === '1') {
+            var x = (curCol + c) * pw;
+            var y = r * ph;
+            ctx.fillStyle = bleed;
+            ctx.fillRect(x - pw * 0.08, y - ph * 0.05, pw * 1.18, ph * 1.12);
+            ctx.fillStyle = rgb.css;
+            ctx.fillRect(x, y, pw * 1.04, ph * 1.03);
+          }
+        }
+      }
+      curCol += cols + gapCols;
+    }
+
+    fieldEl.classList.add('has-bm');
+  }
+
+  function renderAllBitmaps() {
+    bmFields.forEach(renderBitmap);
+  }
+
+  function applyFieldStyle(el) {
+    var k = el.dataset.k;
+    var def = defaults[k];
+    var st = getStyle(k);
+    var rgb = adjustHex(st.color, st.bright);
+    var bm = el.closest('.bm-field');
+
+    el.style.color = (st.color !== def.color || st.bright !== 0) ? rgb.css : '';
+
+    if (bm) {
+      bm.style.translate = (st.dx || st.dy) ? (st.dx + 'em ' + st.dy + 'em') : '';
+      bm.style.zIndex = (st.dx || st.dy || selectedKey === k) ? '4' : '';
+      if (st.font !== 'receipt') {
+        bm.classList.add('use-font');
+        el.style.fontFamily = FONT_MAP[st.font] || '';
+      } else {
+        bm.classList.remove('use-font');
+        el.style.fontFamily = '';
+      }
+      fit(el);
+      renderBitmap(bm);
+    } else {
+      el.style.translate = (st.dx || st.dy) ? (st.dx + 'em ' + st.dy + 'em') : '';
+      el.style.position = (st.dx || st.dy || selectedKey === k) ? 'relative' : '';
+      el.style.zIndex = (st.dx || st.dy || selectedKey === k) ? '4' : '';
+      el.style.fontFamily = (st.font !== def.font) ? (FONT_MAP[st.font] || '') : '';
+      el.style.fontSize = Math.abs(st.size - 1) > 0.005 ? (def.fbase * st.size).toFixed(3) + 'em' : '';
+    }
+  }
+
+  function applyAllStyles() {
+    fields.forEach(applyFieldStyle);
+  }
+
   /* Long values shrink a little instead of breaking the printed layout. */
   function fit(el) {
     if (!el.dataset.base) return;
-    var base = parseFloat(el.dataset.base);
+    var st = getStyle(el.dataset.k);
+    var base = parseFloat(el.dataset.base) * st.size;
     var box = el.parentElement;
     if (!box) return;
-    el.style.fontSize = base + 'em';
+    el.style.fontSize = base.toFixed(3) + 'em';
     el.scrollLeft = 0;
+    if (st.size > 1.01) return;
     var avail = box.clientWidth;
     if (!avail) return;
+    var sx = st.font === 'receipt' ? (parseFloat(getComputedStyle(el).getPropertyValue('--sx')) || 1) : 1;
     var size = base;
     for (var i = 0; i < 4; i++) {
-      var need = el.scrollWidth;
+      var need = el.scrollWidth * sx;
       if (need <= avail + 0.5) break;
       size = Math.max(size * (avail / need), base * 0.42);
       el.style.fontSize = size.toFixed(3) + 'em';
     }
     el.scrollLeft = 0;
   }
-  function fitAll() { fields.forEach(fit); }
+  function fitAll() {
+    fields.forEach(fit);
+    renderAllBitmaps();
+  }
+
+  /* ---- DOT photo ---- */
+  function applyDotPhoto(dataUrl, fitMode) {
+    dotImgData = dataUrl || '';
+    dotImgFit = fitMode === 'cover' ? 'cover' : 'contain';
+    if (dotImgData) {
+      dotPhoto.src = dotImgData;
+      dotLogo.classList.add('has-photo');
+      dotSlot.classList.add('has-photo');
+    } else {
+      dotPhoto.removeAttribute('src');
+      dotLogo.classList.remove('has-photo');
+      dotSlot.classList.remove('has-photo');
+    }
+    dotSlot.classList.toggle('cover', dotImgFit === 'cover');
+    btnPhotoFit.textContent = 'Fit: ' + (dotImgFit === 'cover' ? 'Fill' : 'Contain');
+  }
+
+  function loadImageFile(file) {
+    if (!file) return;
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var maxDim = 420;
+        var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        var w = Math.max(1, Math.round(img.width * scale));
+        var h = Math.max(1, Math.round(img.height * scale));
+        var c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        var cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0, w, h);
+        var out = c.toDataURL('image/png');
+        if (out.length > 220000) out = c.toDataURL('image/jpeg', 0.86);
+        applyDotPhoto(out, dotImgFit);
+        selectPhoto();
+        persist();
+        toast('Photo added to DOT box');
+      } catch (err) {
+        toast('Could not load that image');
+      }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      toast('Could not read that image');
+    };
+    img.src = url;
+  }
+
+  /* ---- studio selection & controls ---- */
+  function clearSelectionHighlight() {
+    ticket.querySelectorAll('.is-selected').forEach(function (n) {
+      n.classList.remove('is-selected');
+    });
+  }
+
+  function updateStudioUI() {
+    if (photoSelected) {
+      studio.classList.add('open');
+      studioTitle.innerHTML = 'DOT Emblem <span>Photo</span>';
+      btnEdit.hidden = true;
+      btnResetField.hidden = true;
+      textPanel.hidden = true;
+      photoPanel.hidden = false;
+      return;
+    }
+    if (!selectedKey) {
+      studio.classList.remove('open');
+      return;
+    }
+    var def = defaults[selectedKey];
+    var st = getStyle(selectedKey);
+    studio.classList.add('open');
+    studioTitle.innerHTML = (FIELD_NAMES[selectedKey] || selectedKey) + ' <span>Style &amp; Edit</span>';
+    btnEdit.hidden = false;
+    btnResetField.hidden = false;
+    textPanel.hidden = false;
+    photoPanel.hidden = true;
+
+    var activeEl = getField(selectedKey);
+    var isEditingNow = activeEl && activeEl.getAttribute('contenteditable');
+    btnEdit.textContent = isEditingNow ? 'Done Typing' : 'Edit Text';
+
+    fontPills.forEach(function (btn) {
+      var f = btn.dataset.font;
+      if (f === 'receipt') btn.hidden = !def.isBm;
+      btn.classList.toggle('active', st.font === f);
+    });
+
+    var matchedSwatch = false;
+    colorSwatches.forEach(function (sw) {
+      var match = sw.dataset.color.toLowerCase() === st.color.toLowerCase();
+      if (match) matchedSwatch = true;
+      sw.classList.toggle('active', match);
+    });
+    colorPick.value = /^#[0-9a-f]{6}$/i.test(st.color) ? st.color : '#22201d';
+    brightSlider.value = String(st.bright);
+    sizeVal.textContent = Math.round(st.size * 100) + '%';
+  }
+
+  function selectField(k) {
+    photoSelected = false;
+    selectedKey = k;
+    clearSelectionHighlight();
+    var el = getField(k);
+    if (el) {
+      var bm = el.closest('.bm-field');
+      (bm || el).classList.add('is-selected');
+    }
+    applyAllStyles();
+    updateStudioUI();
+  }
+
+  function selectPhoto() {
+    selectedKey = null;
+    photoSelected = true;
+    clearSelectionHighlight();
+    dotSlot.classList.add('is-selected');
+    updateStudioUI();
+  }
+
+  function closeStudio() {
+    var editing = ticket.querySelector('[contenteditable]');
+    if (editing) editing.blur();
+    selectedKey = null;
+    photoSelected = false;
+    clearSelectionHighlight();
+    applyAllStyles();
+    updateStudioUI();
+  }
+
+  function startEditing(el) {
+    if (!el) return;
+    el.setAttribute('contenteditable', 'plaintext-only');
+    if (el.contentEditable !== 'plaintext-only') el.setAttribute('contenteditable', 'true');
+    var bm = el.closest('.bm-field');
+    if (bm) bm.classList.add('is-editing');
+    el.focus();
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      range.collapse(false);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+    updateStudioUI();
+  }
+
+  function stopEditing(el) {
+    if (!el) return;
+    el.removeAttribute('contenteditable');
+    el.classList.remove('flash');
+    el.scrollLeft = 0;
+    var bm = el.closest('.bm-field');
+    if (bm) {
+      bm.classList.remove('is-editing');
+      renderBitmap(bm);
+    }
+    updateStudioUI();
+    persist();
+  }
 
   /* ---- state ---- */
   function snapshot() {
     var data = {};
     fields.forEach(function (el) { data[el.dataset.k] = plain(el); });
+    if (Object.keys(fieldStyles).length) data._s = fieldStyles;
+    if (dotImgData) {
+      data._dotImg = dotImgData;
+      if (dotImgFit !== 'contain') data._dotFit = dotImgFit;
+    }
     return data;
   }
 
   function apply(data, announce) {
+    if (data && typeof data.foot === 'string' && !('foot1' in data)) {
+      var lines = data.foot.split('\n');
+      data.foot1 = lines[0] || '';
+      data.foot2 = lines[1] || '';
+      data.foot3 = lines[2] || '';
+      data.foot4 = lines[3] || '';
+    }
+    fieldStyles = (data && data._s && typeof data._s === 'object') ? JSON.parse(JSON.stringify(data._s)) : {};
+    applyDotPhoto(data && data._dotImg ? data._dotImg : '', data && data._dotFit ? data._dotFit : 'contain');
     fields.forEach(function (el) {
       var k = el.dataset.k;
       if (!data || !(k in data)) return;
@@ -455,7 +1372,8 @@ CITY WIDE USE</div>
         }
       }
     });
-    fitAll();
+    applyAllStyles();
+    updateStudioUI();
   }
 
   var saveTimer;
@@ -483,7 +1401,10 @@ CITY WIDE USE</div>
 
   /* ---- share ---- */
   function shareLink() {
-    var json = JSON.stringify(snapshot());
+    var snap = snapshot();
+    delete snap._dotImg;
+    delete snap._dotFit;
+    var json = JSON.stringify(snap);
     var b64 = btoa(unescape(encodeURIComponent(json)))
       .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     var url = location.origin + location.pathname + '#d=' + b64;
@@ -519,8 +1440,7 @@ CITY WIDE USE</div>
     }
   }
 
-  /* ---- editing ---- */
-  // Paste always lands as plain text, so no outside font or colour can get in.
+  /* ---- editing & interaction ---- */
   document.addEventListener('paste', function (e) {
     var el = e.target.closest && e.target.closest('[contenteditable]');
     if (!el) return;
@@ -550,39 +1470,205 @@ CITY WIDE USE</div>
     save();
   });
 
+  ticket.addEventListener('click', function (e) {
+    if (e.target.closest('#dot-slot')) {
+      var activeEd = ticket.querySelector('[contenteditable]');
+      if (activeEd) activeEd.blur();
+      if (!dotImgData) {
+        selectPhoto();
+        dotFile.click();
+      } else {
+        selectPhoto();
+      }
+      return;
+    }
+
+    var bm = e.target.closest && e.target.closest('.bm-field');
+    var targetEl = bm ? bm.querySelector('[data-k]') : (e.target.closest && e.target.closest('[data-k]'));
+    if (!targetEl) return;
+
+    var k = targetEl.dataset.k;
+    if (targetEl.getAttribute('contenteditable')) return;
+
+    var prevEditing = ticket.querySelector('[contenteditable]');
+    if (prevEditing && prevEditing !== targetEl) prevEditing.blur();
+
+    if (selectedKey === k) {
+      startEditing(targetEl);
+    } else {
+      selectField(k);
+    }
+  });
+
   ticket.addEventListener('blur', function (e) {
     var el = e.target.closest && e.target.closest('[contenteditable]');
     if (!el) return;
-    el.classList.remove('flash');
-    el.scrollLeft = 0;
-    persist();
+    stopEditing(el);
   }, true);
 
   ticket.addEventListener('touchend', function () { persist(); });
 
+  dotFile.addEventListener('change', function () {
+    if (dotFile.files && dotFile.files[0]) loadImageFile(dotFile.files[0]);
+    dotFile.value = '';
+  });
+
+  /* Keep focus inside contenteditable if user taps studio buttons while typing */
+  studio.addEventListener('mousedown', function (e) {
+    var tag = e.target.tagName;
+    if (tag !== 'INPUT') e.preventDefault();
+  });
+
+  btnEdit.addEventListener('click', function () {
+    if (!selectedKey) return;
+    var el = getField(selectedKey);
+    if (!el) return;
+    if (el.getAttribute('contenteditable')) el.blur();
+    else startEditing(el);
+  });
+
+  btnResetField.addEventListener('click', function () {
+    if (!selectedKey) return;
+    delete fieldStyles[selectedKey];
+    applyAllStyles();
+    updateStudioUI();
+    persist();
+    toast('Style reset');
+  });
+
+  btnClose.addEventListener('click', closeStudio);
+
+  fontPills.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!selectedKey) return;
+      setStyle(selectedKey, { font: btn.dataset.font });
+      applyFieldStyle(getField(selectedKey));
+      updateStudioUI();
+      persist();
+    });
+  });
+
+  colorSwatches.forEach(function (sw) {
+    sw.addEventListener('click', function () {
+      if (!selectedKey) return;
+      setStyle(selectedKey, { color: sw.dataset.color });
+      applyFieldStyle(getField(selectedKey));
+      updateStudioUI();
+      persist();
+    });
+  });
+
+  colorPick.addEventListener('input', function () {
+    if (!selectedKey) return;
+    setStyle(selectedKey, { color: colorPick.value });
+    applyFieldStyle(getField(selectedKey));
+    updateStudioUI();
+    save();
+  });
+
+  document.getElementById('st-darker').addEventListener('click', function () {
+    if (!selectedKey) return;
+    var st = getStyle(selectedKey);
+    setStyle(selectedKey, { bright: Math.max(-65, st.bright - 12) });
+    applyFieldStyle(getField(selectedKey));
+    updateStudioUI();
+    persist();
+  });
+
+  document.getElementById('st-brighter').addEventListener('click', function () {
+    if (!selectedKey) return;
+    var st = getStyle(selectedKey);
+    setStyle(selectedKey, { bright: Math.min(75, st.bright + 12) });
+    applyFieldStyle(getField(selectedKey));
+    updateStudioUI();
+    persist();
+  });
+
+  brightSlider.addEventListener('input', function () {
+    if (!selectedKey) return;
+    setStyle(selectedKey, { bright: parseInt(brightSlider.value, 10) || 0 });
+    applyFieldStyle(getField(selectedKey));
+    save();
+  });
+
+  document.getElementById('st-smaller').addEventListener('click', function () {
+    if (!selectedKey) return;
+    var st = getStyle(selectedKey);
+    setStyle(selectedKey, { size: Math.max(0.5, st.size - 0.08) });
+    applyFieldStyle(getField(selectedKey));
+    updateStudioUI();
+    persist();
+  });
+
+  document.getElementById('st-bigger').addEventListener('click', function () {
+    if (!selectedKey) return;
+    var st = getStyle(selectedKey);
+    setStyle(selectedKey, { size: Math.min(2.2, st.size + 0.08) });
+    applyFieldStyle(getField(selectedKey));
+    updateStudioUI();
+    persist();
+  });
+
+  function nudge(mx, my) {
+    if (!selectedKey) return;
+    var st = getStyle(selectedKey);
+    setStyle(selectedKey, { dx: st.dx + mx, dy: st.dy + my });
+    applyFieldStyle(getField(selectedKey));
+    persist();
+  }
+  document.getElementById('st-left').addEventListener('click', function () { nudge(-0.18, 0); });
+  document.getElementById('st-right').addEventListener('click', function () { nudge(0.18, 0); });
+  document.getElementById('st-up').addEventListener('click', function () { nudge(0, -0.18); });
+  document.getElementById('st-down').addEventListener('click', function () { nudge(0, 0.18); });
+  document.getElementById('st-center').addEventListener('click', function () {
+    if (!selectedKey) return;
+    setStyle(selectedKey, { dx: 0, dy: 0 });
+    applyFieldStyle(getField(selectedKey));
+    persist();
+  });
+
+  document.getElementById('st-photo-pick').addEventListener('click', function () {
+    dotFile.click();
+  });
+  btnPhotoFit.addEventListener('click', function () {
+    applyDotPhoto(dotImgData, dotImgFit === 'cover' ? 'contain' : 'cover');
+    persist();
+  });
+  document.getElementById('st-photo-clear').addEventListener('click', function () {
+    applyDotPhoto('', 'contain');
+    closeStudio();
+    persist();
+    toast('DOT logo restored');
+  });
+
   /* ---- toolbar ---- */
   document.getElementById('btn-share').addEventListener('click', shareLink);
-  document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
+  document.getElementById('btn-print').addEventListener('click', function () {
+    closeStudio();
+    window.print();
+  });
 
   document.getElementById('btn-reset').addEventListener('click', function () {
     if (!confirm('Reset the ticket back to the original?')) return;
     try { localStorage.removeItem(STORE); } catch (e) {}
     if (location.hash) history.replaceState(null, '', location.pathname);
+    closeStudio();
     apply(original, true);
     toast('Back to the original ticket');
   });
 
-  /* ---- boot ---- */
-  fields.forEach(function (el) {
-    el.setAttribute('contenteditable', 'plaintext-only');
-    if (el.contentEditable !== 'plaintext-only') el.setAttribute('contenteditable', 'true');
+  document.querySelector('.stage').addEventListener('click', function (e) {
+    if (e.target === this) closeStudio();
   });
 
+  /* ---- boot ---- */
   apply(load(), false);
   fitAll();
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  if (window.ResizeObserver) new ResizeObserver(fitAll).observe(ticket);
   window.addEventListener('resize', fitAll);
+  window.addEventListener('beforeprint', renderAllBitmaps);
   window.addEventListener('beforeunload', persist);
 })();
 </script>
