@@ -113,10 +113,16 @@ button.tool svg{
 /* ---------------- the ticket ---------------- */
 
 .ticket{
-  --w:min(93vw, 600px);
+  /* the real receipt: 70 mm wide by 57 mm tall, at actual size */
+  --w:70mm;
+  /* the traced print sits 6% tall for its width; easing it back lets the ink
+     run to the paper's edge, as the printed original does */
+  --squash:0.9440;
   position:relative;
   width:var(--w);
+  height:calc(var(--w) * 57 / 70);
   font-size:calc(var(--w) / 36);
+  overflow:hidden;
   line-height:1.2;
   color:var(--ink);
   padding:0 0 1.25em;
@@ -131,6 +137,13 @@ button.tool svg{
     0 .3em .7em rgba(0,0,0,.36);
   overflow:hidden;
   isolation:isolate;
+}
+
+.ticket .sheet{
+  position:absolute;left:0;top:0;
+  width:100%;height:100%;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding-bottom:.55em;
 }
 
 /* header */
@@ -658,7 +671,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
   body{background:#fff;color:#000;display:block;min-height:0}
   .bar,.studio,.hint,.toast,.offline-pill,.modal-backdrop{display:none!important}
   .stage{padding:0;display:block}
-  .ticket{--w:3.35in;font-size:calc(3.35in / 36);box-shadow:none;margin:0 auto}
+  .ticket{--w:70mm;font-size:calc(70mm / 36);box-shadow:none;margin:0 auto}
   .bm-field.is-selected,[contenteditable].is-selected,.dot-slot.is-selected{outline:none!important;box-shadow:none!important;background:transparent!important}
   [contenteditable]:hover,[contenteditable]:focus{background:transparent;box-shadow:none}
 }
@@ -693,6 +706,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
 
 <main class="stage">
   <article class="ticket" id="ticket" aria-label="NYC DOT parking receipt">
+    <div class="sheet">
     <div class="row-top">
       <div class="blackmark" aria-hidden="true"></div>
       <div class="tid">
@@ -791,6 +805,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
         <span class="a" data-l data-k="nycLabel" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">NYC</span>
         <span class="b" data-l data-k="nycNum" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox">311</span>
       </div>
+    </div>
     </div>
   </article>
 
