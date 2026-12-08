@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyc-ticket-pwa-v4';
+const CACHE_NAME = 'nyc-ticket-pwa-v8';
 const CORE_ASSETS = [
   './',
   'index.html',

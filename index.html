@@ -112,7 +112,42 @@ button.tool svg{
 .stage{
   flex:1;width:100%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:8px 14px 22px;gap:15px;
+  padding:8px 14px 22px;gap:14px;
+}
+
+.deck-bar{
+  width:100%;max-width:min(94vw, 600px);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:6px 8px;
+  background:rgba(241,236,224,.04);
+  border:1px solid rgba(241,236,224,.12);
+  border-radius:11px;
+}
+.deck-tabs{
+  display:flex;align-items:center;gap:5px;flex:1;min-width:0;
+  overflow-x:auto;scrollbar-width:none;padding:1px 0;
+}
+.deck-tabs::-webkit-scrollbar{display:none}
+.deck-tab{
+  appearance:none;
+  border:1px solid rgba(241,236,224,.16);
+  background:rgba(241,236,224,.05);
+  color:#dcd4c3;
+  font-family:system-ui,-apple-system,sans-serif;
+  font-size:12px;font-weight:600;
+  padding:7px 11px;min-height:36px;border-radius:8px;cursor:pointer;
+  white-space:nowrap;flex:none;
+  display:inline-flex;align-items:center;gap:5px;
+  font-variant-numeric:tabular-nums;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.deck-tab:hover{background:rgba(241,236,224,.12)}
+.deck-tab.active{background:#f1ece0;color:#191714;border-color:transparent}
+.deck-actions{display:flex;align-items:center;gap:6px;flex:none}
+.deck-count{
+  font-family:system-ui,-apple-system,sans-serif;
+  font-size:11.5px;color:#a09889;font-variant-numeric:tabular-nums;
+  white-space:nowrap;padding:0 2px;
 }
 
 /* ---------------- the ticket ---------------- */
@@ -654,25 +689,108 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
 .modal-steps li+li{margin-top:6px}
 .modal-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
+.modal-card.print-card{
+  width:min(95vw, 440px);
+  max-height:92dvh;
+  overflow-y:auto;
+}
+.print-preview-wrap{
+  background:rgba(0,0,0,.32);
+  border:1px solid rgba(241,236,224,.12);
+  border-radius:10px;
+  padding:14px 12px 10px;
+  margin-bottom:10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+}
+.print-paper-frame{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  max-width:100%;
+}
+.print-preview{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:44vh;
+  background:#fff;
+  box-shadow:0 12px 28px rgba(0,0,0,.58), 0 0 0 1px rgba(255,255,255,.15);
+}
+.print-size-note{
+  font-family:system-ui,-apple-system,sans-serif;
+  font-size:11.5px;
+  color:#cbc3b3;
+  text-align:center;
+  letter-spacing:.02em;
+}
+.print-size-note strong{color:#f5f0e4;font-weight:600}
+.print-opts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  justify-content:center;
+  margin-bottom:12px;
+}
+.print-opts .s-btn{font-size:11.5px;padding:6px 10px}
+a.s-btn{text-decoration:none}
+
+#print-grid{display:none}
+
 @media (max-width:560px){
   .bar{padding:12px 14px 4px}
   .brand-title{font-size:13px}
   button.tool{padding:7px 9px;font-size:11.5px}
   button.tool span{display:none}
   button.tool.install span{display:inline}
-  .stage{padding:4px 10px 18px;gap:13px}
+  .stage{padding:4px 10px 18px;gap:12px}
+  .deck-bar{padding:6px;gap:6px}
 }
 
 @media print{
-  @page{margin:10mm}
-  body{background:#fff;color:#000;display:block;min-height:0}
-  .bar,.studio,.hint,.toast,.offline-pill,.modal-backdrop{display:none!important}
-  .stage{padding:0;display:block}
-  .ticket{--w:70mm;font-size:calc(70mm / 36);box-shadow:none;margin:0 auto}
+  @page{size:letter portrait;margin:10mm}
+  html,body{height:auto;background:#fff;color:#000;display:block;min-height:0}
+  .bar,.studio,.hint,.toast,.offline-pill,.modal-backdrop,.deck-bar{display:none!important}
+  body.has-print-grid .stage{display:none!important}
+  body:not(.has-print-grid) .stage{padding:6mm 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  body:not(.has-print-grid)[data-print-pos="center"] .stage{padding:0;min-height:calc(100vh - 20mm);justify-content:center}
+  .ticket,.ticket *{
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+  .ticket{--w:70mm;width:70mm;height:57mm;flex:none;font-size:calc(70mm / 36);box-shadow:none;margin:0;break-inside:avoid;page-break-inside:avoid}
+  body[data-print-marks="on"] .ticket{outline:0.25mm solid #d0d0ca}
+  body.has-print-grid #print-grid{
+    display:grid!important;
+    grid-template-columns:repeat(var(--print-cols, 1), 70mm);
+    gap:7mm 10mm;
+    justify-content:center;
+    align-content:start;
+    padding:4mm 0;
+  }
+  body.has-print-grid[data-print-pos="center"] #print-grid.is-single{
+    min-height:calc(100vh - 20mm);
+    align-content:center;
+    padding:0;
+  }
+  .print-grid-item{
+    width:70mm;height:57mm;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  body[data-print-marks="on"] .print-grid-item{outline:0.25mm solid #d0d0ca}
+  .print-grid-item img{display:block;width:70mm;height:57mm}
   .bm-field.is-selected,[contenteditable].is-selected,.dot-slot.is-selected{outline:none!important;box-shadow:none!important;background:transparent!important}
   [contenteditable]:hover,[contenteditable]:focus{background:transparent;box-shadow:none}
 }
 </style>
+<style id="print-page-style"></style>
 </head>
 <body>
 
@@ -702,6 +820,14 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
 </header>
 
 <main class="stage">
+  <div class="deck-bar" id="deck-bar" aria-label="Tickets on paper">
+    <div class="deck-tabs" id="deck-tabs"></div>
+    <div class="deck-actions">
+      <span class="deck-count" id="deck-count">1 / 8</span>
+      <button class="s-btn primary" id="deck-add" type="button" title="Add another ticket to print on the same paper">+ Add Ticket</button>
+      <button class="s-btn" id="deck-del" type="button" title="Remove current ticket" hidden>Remove</button>
+    </div>
+  </div>
   <article class="ticket" id="ticket" aria-label="NYC DOT parking receipt">
     <div class="sheet">
     <div class="row-top">
@@ -900,6 +1026,36 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
   </div>
 </div>
 
+<div class="modal-backdrop" id="print-modal" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+  <div class="modal-card print-card">
+    <div class="modal-head">
+      <h2 class="modal-title" id="print-modal-title">Print Paper Preview</h2>
+      <button class="s-btn icon" id="print-close" type="button" aria-label="Close print options">✕</button>
+    </div>
+    <p class="modal-body" id="print-modal-desc">Shows exact 70 × 57 mm (2.76" × 2.24") ticket size on printing paper.</p>
+    <div class="print-preview-wrap">
+      <div class="print-paper-frame">
+        <img class="print-preview" id="print-preview" alt="Actual size ticket on printing paper preview">
+      </div>
+      <div class="print-size-note" id="print-size-note">Actual size: <strong>70 × 57 mm (2.76" × 2.24")</strong> on 8.5" × 11" Letter paper</div>
+    </div>
+    <div class="print-opts" role="group" aria-label="Paper print options">
+      <button class="s-btn" id="print-opt-scope" type="button" hidden>Tickets: All on 1 Page</button>
+      <button class="s-btn" id="print-opt-paper" type="button">Paper: Letter 8.5×11"</button>
+      <button class="s-btn" id="print-opt-pos" type="button">Position: Top</button>
+      <button class="s-btn" id="print-opt-marks" type="button">Cut Marks: On</button>
+    </div>
+    <div class="modal-actions">
+      <a class="s-btn" id="print-open-tab" href="./" target="_blank" rel="noopener noreferrer">Open in Browser</a>
+      <button class="s-btn" id="print-share-img" type="button" hidden>Share / Print</button>
+      <a class="s-btn" id="print-download" href="#" download="nyc-parking-ticket-letter.png">Save PNG</a>
+      <button class="s-btn primary" id="print-now" type="button">Print Paper</button>
+    </div>
+  </div>
+</div>
+
+<div id="print-grid" aria-hidden="true"></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -926,7 +1082,12 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
   var dotPhoto = document.getElementById('dot-photo');
   var dotFile = document.getElementById('dot-file');
   var btnPhotoFit = document.getElementById('st-photo-fit');
+  var deckTabs = document.getElementById('deck-tabs');
+  var deckCount = document.getElementById('deck-count');
+  var btnDeckAdd = document.getElementById('deck-add');
+  var btnDeckDel = document.getElementById('deck-del');
 
+  var MAX_TICKETS = 8;
   var fields = [].slice.call(ticket.querySelectorAll('[data-k]'));
   var bmFields = [].slice.call(ticket.querySelectorAll('.bm-field'));
 
@@ -970,6 +1131,8 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
   var dotImgFit = 'contain';
   var selectedKey = null;
   var photoSelected = false;
+  var tickets = [];
+  var activeTicketIdx = 0;
 
   (function captureDefaults() {
     fields.forEach(function (el) {
@@ -1055,7 +1218,8 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
   function isMulti(el) { return el.hasAttribute('data-multiline'); }
 
   function plain(el) {
-    var t = el.innerText.replace(/\u00a0/g, ' ');
+    var raw = isMulti(el) ? (el.innerText || el.textContent || '') : (el.textContent || el.innerText || '');
+    var t = raw.replace(/\u00a0/g, ' ');
     if (isMulti(el)) {
       return t.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\n+|\n+$/g, '');
     }
@@ -1897,11 +2061,11 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
     persist();
   }
 
-  /* ---- state ---- */
+  /* ---- multi-ticket workspace & state ---- */
   function snapshot() {
     var data = {};
     fields.forEach(function (el) { data[el.dataset.k] = plain(el); });
-    if (Object.keys(fieldStyles).length) data._s = fieldStyles;
+    if (Object.keys(fieldStyles).length) data._s = JSON.parse(JSON.stringify(fieldStyles));
     if (dotImgData) {
       data._dotImg = dotImgData;
       if (dotImgFit !== 'contain') data._dotFit = dotImgFit;
@@ -1921,8 +2085,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
     applyDotPhoto(data && data._dotImg ? data._dotImg : '', data && data._dotFit ? data._dotFit : 'contain');
     fields.forEach(function (el) {
       var k = el.dataset.k;
-      if (!data || !(k in data)) return;
-      var v = String(data[k]);
+      var v = (data && (k in data)) ? String(data[k]) : String(original[k] || '');
       if (plain(el) !== v) {
         el.textContent = v;
         if (announce) {
@@ -1936,38 +2099,145 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
     updateStudioUI();
   }
 
+  function commitActiveTicket() {
+    tickets[activeTicketIdx] = snapshot();
+  }
+
+  function renderDeckUI() {
+    if (!deckTabs) return;
+    deckTabs.innerHTML = '';
+    tickets.forEach(function (t, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'deck-tab' + (i === activeTicketIdx ? ' active' : '');
+      var idTxt = (t && t.id) ? String(t.id).trim() : '';
+      btn.textContent = '#' + (i + 1) + (idTxt ? ' · ' + idTxt : '');
+      btn.title = 'Edit Ticket #' + (i + 1);
+      btn.addEventListener('click', function () {
+        switchTicket(i);
+      });
+      deckTabs.appendChild(btn);
+    });
+    deckCount.textContent = tickets.length + ' / ' + MAX_TICKETS;
+    btnDeckDel.hidden = tickets.length <= 1;
+    btnDeckAdd.disabled = tickets.length >= MAX_TICKETS;
+  }
+
+  function switchTicket(idx) {
+    if (idx < 0 || idx >= tickets.length || idx === activeTicketIdx) return;
+    closeStudio();
+    commitActiveTicket();
+    activeTicketIdx = idx;
+    apply(tickets[activeTicketIdx], false);
+    fitAll();
+    renderDeckUI();
+    persist();
+  }
+
+  function bumpTicketId(val) {
+    var s = String(val || '').trim();
+    var m = /^(.*?)(\d+)(\D*)$/.exec(s);
+    if (!m) return s || '77767';
+    var num = String(parseInt(m[2], 10) + 1);
+    while (num.length < m[2].length) num = '0' + num;
+    return m[1] + num + m[3];
+  }
+
+  function addTicket() {
+    if (tickets.length >= MAX_TICKETS) {
+      toast('Up to ' + MAX_TICKETS + ' tickets fit on 1 paper sheet');
+      return;
+    }
+    closeStudio();
+    commitActiveTicket();
+    var copyData = JSON.parse(JSON.stringify(tickets[activeTicketIdx] || original));
+    copyData.id = bumpTicketId(copyData.id);
+    tickets.push(copyData);
+    activeTicketIdx = tickets.length - 1;
+    apply(tickets[activeTicketIdx], true);
+    fitAll();
+    renderDeckUI();
+    persist();
+    toast('Ticket #' + (activeTicketIdx + 1) + ' added');
+  }
+
+  function removeActiveTicket() {
+    if (tickets.length <= 1) return;
+    closeStudio();
+    tickets.splice(activeTicketIdx, 1);
+    if (activeTicketIdx >= tickets.length) activeTicketIdx = tickets.length - 1;
+    apply(tickets[activeTicketIdx], false);
+    fitAll();
+    renderDeckUI();
+    persist();
+    toast('Ticket removed');
+  }
+
   var saveTimer;
   function save() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(persist, 250);
   }
   function persist() {
-    try { localStorage.setItem(STORE, JSON.stringify(snapshot())); } catch (e) {}
+    commitActiveTicket();
+    var activeTab = deckTabs && deckTabs.children[activeTicketIdx];
+    if (activeTab) {
+      var idTxt = tickets[activeTicketIdx] && tickets[activeTicketIdx].id ? String(tickets[activeTicketIdx].id).trim() : '';
+      activeTab.textContent = '#' + (activeTicketIdx + 1) + (idTxt ? ' · ' + idTxt : '');
+    }
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ _v: 2, active: activeTicketIdx, tickets: tickets }));
+    } catch (e) {}
   }
 
   function load() {
+    var rawData = null;
     if (location.hash.indexOf('#d=') === 0) {
       try {
         var b64 = decodeURIComponent(location.hash.slice(3))
           .replace(/-/g, '+').replace(/_/g, '/');
-        return JSON.parse(decodeURIComponent(escape(atob(b64))));
+        rawData = JSON.parse(decodeURIComponent(escape(atob(b64))));
       } catch (e) {}
     }
-    try {
-      var raw = localStorage.getItem(STORE);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) { return null; }
+    if (!rawData) {
+      try {
+        var raw = localStorage.getItem(STORE);
+        if (raw) rawData = JSON.parse(raw);
+      } catch (e) {}
+    }
+    if (rawData && Array.isArray(rawData.tickets) && rawData.tickets.length) {
+      tickets = rawData.tickets.slice(0, MAX_TICKETS);
+      activeTicketIdx = Math.max(0, Math.min(tickets.length - 1, rawData.active || 0));
+    } else if (rawData && typeof rawData === 'object') {
+      tickets = [rawData];
+      activeTicketIdx = 0;
+    } else {
+      tickets = [JSON.parse(JSON.stringify(original))];
+      activeTicketIdx = 0;
+    }
+    return tickets[activeTicketIdx];
   }
 
   /* ---- share ---- */
-  function shareLink() {
-    var snap = snapshot();
-    delete snap._dotImg;
-    delete snap._dotFit;
-    var json = JSON.stringify(snap);
+  function buildShareUrl() {
+    commitActiveTicket();
+    var cleanList = tickets.map(function (t) {
+      var c = JSON.parse(JSON.stringify(t || {}));
+      delete c._dotImg;
+      delete c._dotFit;
+      return c;
+    });
+    var payload = cleanList.length === 1
+      ? cleanList[0]
+      : { _v: 2, active: activeTicketIdx, tickets: cleanList };
+    var json = JSON.stringify(payload);
     var b64 = btoa(unescape(encodeURIComponent(json)))
       .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    var url = location.origin + location.pathname + '#d=' + b64;
+    return location.origin + location.pathname + '#d=' + b64;
+  }
+
+  function shareLink() {
+    var url = buildShareUrl();
 
     if (navigator.share) {
       navigator.share({ title: 'NYC DOT parking ticket', url: url })
@@ -2201,19 +2471,500 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
     toast('DOT logo restored');
   });
 
+  /* ---- print & actual-size paper preview ---- */
+  var printModal = document.getElementById('print-modal');
+  var printPreview = document.getElementById('print-preview');
+  var printDownload = document.getElementById('print-download');
+  var printShareImg = document.getElementById('print-share-img');
+  var printOpenTab = document.getElementById('print-open-tab');
+  var printNowBtn = document.getElementById('print-now');
+  var printModalDesc = document.getElementById('print-modal-desc');
+  var printSizeNote = document.getElementById('print-size-note');
+  var printOptScope = document.getElementById('print-opt-scope');
+  var printOptPaper = document.getElementById('print-opt-paper');
+  var printOptPos = document.getElementById('print-opt-pos');
+  var printOptMarks = document.getElementById('print-opt-marks');
+  var printPageStyle = document.getElementById('print-page-style');
+  var printGrid = document.getElementById('print-grid');
+
+  var printPrefs = { paper: 'letter', pos: 'top', marks: true, scope: 'all' };
+  var cachedTicketCanvases = [];
+  var lastPrintBlob = null;
+
+  var PAPER_SPECS = {
+    letter: {
+      label: 'Letter 8.5×11"',
+      desc: '8.5" × 11" Letter paper',
+      cssSize: 'letter portrait',
+      fileSuffix: 'letter',
+      wMm: 215.9,
+      hMm: 279.4
+    },
+    a4: {
+      label: 'A4',
+      desc: 'A4 (210 × 297 mm) paper',
+      cssSize: 'A4 portrait',
+      fileSuffix: 'a4',
+      wMm: 210,
+      hMm: 297
+    }
+  };
+
+  function getActivePrintCanvases() {
+    if (!cachedTicketCanvases.length) return [];
+    if (cachedTicketCanvases.length > 1 && printPrefs.scope === 'single') {
+      return [cachedTicketCanvases[activeTicketIdx] || cachedTicketCanvases[0]];
+    }
+    return cachedTicketCanvases;
+  }
+
+  function syncPrintPrefsUI() {
+    var spec = PAPER_SPECS[printPrefs.paper];
+    var list = getActivePrintCanvases();
+    var count = Math.max(1, list.length);
+    var hasMulti = cachedTicketCanvases.length > 1;
+
+    printOptScope.hidden = !hasMulti;
+    if (hasMulti) {
+      printOptScope.textContent = printPrefs.scope === 'all'
+        ? ('Tickets: All (' + cachedTicketCanvases.length + ') on 1 Page')
+        : ('Tickets: Only #' + (activeTicketIdx + 1));
+    }
+    printOptPaper.textContent = 'Paper: ' + spec.label;
+    printOptPos.hidden = count > 1;
+    printOptPos.textContent = 'Position: ' + (printPrefs.pos === 'center' ? 'Center' : 'Top');
+    printOptMarks.textContent = 'Cut Marks: ' + (printPrefs.marks ? 'On' : 'Off');
+
+    printSizeNote.innerHTML = count > 1
+      ? ('Actual size: <strong>' + count + ' tickets × 70 × 57 mm</strong> on 1 ' + spec.desc)
+      : ('Actual size: <strong>70 × 57 mm (2.76" × 2.24")</strong> on ' + spec.desc);
+    printDownload.download = (count > 1 ? 'nyc-parking-tickets-' + count + 'up-' : 'nyc-parking-ticket-') + spec.fileSuffix + '.png';
+
+    document.body.setAttribute('data-print-pos', printPrefs.pos);
+    document.body.setAttribute('data-print-marks', printPrefs.marks ? 'on' : 'off');
+    if (printPageStyle) {
+      printPageStyle.textContent = '@media print { @page { size: ' + spec.cssSize + '; margin: 10mm; } }';
+    }
+  }
+
+  function loadImg(src) {
+    return new Promise(function (resolve, reject) {
+      var im = new Image();
+      im.onload = function () { resolve(im); };
+      im.onerror = reject;
+      im.src = src;
+    });
+  }
+
+  function exportTicketCanvas() {
+    renderAllBitmaps();
+    var tRect = ticket.getBoundingClientRect();
+    var wPx = Math.max(1, tRect.width);
+    var hPx = Math.max(1, tRect.height);
+    var outW = 1400;
+    var S = outW / wPx;
+    var outH = Math.round(hPx * S);
+
+    var c = document.createElement('canvas');
+    c.width = outW;
+    c.height = outH;
+    var ctx = c.getContext('2d');
+
+    var grad = ctx.createLinearGradient(0, 0, 0, outH);
+    grad.addColorStop(0, '#fafaf8');
+    grad.addColorStop(0.55, '#f7f7f5');
+    grad.addColorStop(1, '#f3f3f0');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, outW, outH);
+
+    var blackmark = ticket.querySelector('.blackmark');
+    if (blackmark) {
+      var bmR = blackmark.getBoundingClientRect();
+      ctx.fillStyle = getComputedStyle(blackmark).backgroundColor || '#161614';
+      ctx.fillRect((bmR.left - tRect.left) * S, (bmR.top - tRect.top) * S, bmR.width * S, bmR.height * S);
+    }
+
+    var divider = ticket.querySelector('.divider');
+    if (divider) {
+      var dR = divider.getBoundingClientRect();
+      var emPx = parseFloat(getComputedStyle(ticket).fontSize) || 16;
+      ctx.fillStyle = getComputedStyle(divider).backgroundColor || '#6b6a66';
+      ctx.fillRect((dR.left - tRect.left) * S, (dR.top - tRect.top) * S, dR.width * S, dR.height * S);
+
+      var boxW = 5.86 * emPx * S;
+      var boxH = 1.15 * emPx * S;
+      var bw = 0.11 * emPx * S;
+      var bx = (dR.left - tRect.left) * S;
+      var by = (dR.top - tRect.top) * S - boxH + 0.08 * emPx * S;
+      ctx.fillStyle = '#f7f7f5';
+      ctx.fillRect(bx, by, boxW, boxH);
+      ctx.strokeStyle = '#2c2c2a';
+      ctx.lineWidth = bw;
+      ctx.strokeRect(bx + bw / 2, by + bw / 2, boxW - bw, boxH - bw);
+    }
+
+    var nycBox = ticket.querySelector('.nyc311');
+    if (nycBox) {
+      var nR = nycBox.getBoundingClientRect();
+      var nCs = getComputedStyle(nycBox);
+      var nbw = (parseFloat(nCs.borderTopWidth) || 2) * S;
+      ctx.strokeStyle = nCs.borderTopColor || '#42423f';
+      ctx.lineWidth = nbw;
+      ctx.strokeRect((nR.left - tRect.left) * S + nbw / 2, (nR.top - tRect.top) * S + nbw / 2, nR.width * S - nbw, nR.height * S - nbw);
+    }
+
+    var jobs = [];
+    var svgClone = dotLogo.cloneNode(true);
+    if (dotLogo.classList.contains('has-photo')) {
+      var dl = svgClone.querySelector('.dot-letters');
+      if (dl) dl.setAttribute('opacity', '0');
+    }
+    svgClone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    var svgStr = new XMLSerializer().serializeToString(svgClone);
+    var svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    var svgUrl = URL.createObjectURL(svgBlob);
+    var dotRect = dotLogo.getBoundingClientRect();
+
+    jobs.push(loadImg(svgUrl).then(function (im) {
+      ctx.drawImage(im, (dotRect.left - tRect.left) * S, (dotRect.top - tRect.top) * S, dotRect.width * S, dotRect.height * S);
+      URL.revokeObjectURL(svgUrl);
+    }).catch(function () {
+      URL.revokeObjectURL(svgUrl);
+    }));
+
+    if (dotImgData) {
+      var slotRect = dotSlot.getBoundingClientRect();
+      jobs.push(loadImg(dotImgData).then(function (im) {
+        var sx = (slotRect.left - tRect.left) * S;
+        var sy = (slotRect.top - tRect.top) * S;
+        var sw = slotRect.width * S;
+        var sh = slotRect.height * S;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sx, sy, sw, sh);
+        ctx.clip();
+        var ir = im.width / (im.height || 1);
+        var sr = sw / (sh || 1);
+        var dw, dh, dx, dy;
+        if (dotImgFit === 'cover' ? (ir > sr) : (ir < sr)) {
+          dh = sh; dw = sh * ir; dx = sx + (sw - dw) / 2; dy = sy;
+        } else {
+          dw = sw; dh = sw / (ir || 1); dx = sx; dy = sy + (sh - dh) / 2;
+        }
+        ctx.drawImage(im, dx, dy, dw, dh);
+        ctx.restore();
+      }).catch(function () {}));
+    }
+
+    return Promise.all(jobs).then(function () {
+      fields.forEach(function (el) {
+        var bm = el.closest('.bm-field');
+        if (bm && !bm.classList.contains('use-font')) {
+          var bmc = bm.querySelector('.bm-canvas');
+          if (bmc && bmc.width > 0 && bmc.height > 0) {
+            var cr = bmc.getBoundingClientRect();
+            ctx.drawImage(bmc, (cr.left - tRect.left) * S, (cr.top - tRect.top) * S, cr.width * S, cr.height * S);
+          }
+          return;
+        }
+
+        var text = plain(el);
+        if (!text) return;
+        var cs = getComputedStyle(el);
+        if (cs.textTransform === 'uppercase') text = text.toUpperCase();
+        var r = el.getBoundingClientRect();
+        var fs = (parseFloat(cs.fontSize) || 14) * S;
+
+        ctx.save();
+        ctx.font = (cs.fontStyle || 'normal') + ' ' + (cs.fontWeight || '400') + ' ' + fs.toFixed(2) + 'px ' + cs.fontFamily;
+        ctx.fillStyle = cs.color || '#181816';
+        ctx.textBaseline = 'middle';
+        if ('letterSpacing' in ctx && cs.letterSpacing && cs.letterSpacing !== 'normal') {
+          var ls = parseFloat(cs.letterSpacing);
+          if (!isNaN(ls)) ctx.letterSpacing = (ls * S).toFixed(2) + 'px';
+        }
+        var cy = (r.top - tRect.top + r.height / 2) * S;
+        var cx;
+        if (cs.textAlign === 'center') {
+          ctx.textAlign = 'center';
+          cx = (r.left - tRect.left + r.width / 2) * S;
+        } else if (cs.textAlign === 'right') {
+          ctx.textAlign = 'right';
+          cx = (r.right - tRect.left) * S;
+        } else {
+          ctx.textAlign = 'left';
+          cx = (r.left - tRect.left) * S;
+        }
+        ctx.fillText(text, cx, cy);
+        ctx.restore();
+      });
+
+      return c;
+    });
+  }
+
+  function exportAllTicketCanvases() {
+    commitActiveTicket();
+    if (tickets.length <= 1) {
+      return exportTicketCanvas().then(function (c) { return [c]; });
+    }
+    var savedIdx = activeTicketIdx;
+    var results = [];
+    var chain = Promise.resolve();
+    tickets.forEach(function (tData) {
+      chain = chain.then(function () {
+        apply(tData, false);
+        fitAll();
+        return exportTicketCanvas().then(function (c) {
+          results.push(c);
+        });
+      });
+    });
+    return chain.then(function () {
+      apply(tickets[savedIdx], false);
+      fitAll();
+      return results;
+    }, function (err) {
+      apply(tickets[savedIdx], false);
+      fitAll();
+      throw err;
+    });
+  }
+
+  function renderPaperCanvas(ticketCanvases) {
+    var list = Array.isArray(ticketCanvases) ? ticketCanvases : [ticketCanvases];
+    var spec = PAPER_SPECS[printPrefs.paper];
+    var dpi = 300;
+    var pxPerMm = dpi / 25.4;
+    var pageW = Math.round(spec.wMm * pxPerMm);
+    var pageH = Math.round(spec.hMm * pxPerMm);
+    var ticketW = Math.round(70 * pxPerMm);
+    var ticketH = Math.round(57 * pxPerMm);
+
+    var n = list.length;
+    var cols = n > 1 ? 2 : 1;
+    var rows = Math.ceil(n / cols);
+    var gapX = Math.round(10 * pxPerMm);
+    var gapY = Math.round((rows >= 4 ? 6 : 8) * pxPerMm);
+
+    var gridW = cols * ticketW + (cols - 1) * gapX;
+    var gridH = rows * ticketH + (rows - 1) * gapY;
+    var startX = Math.round((pageW - gridW) / 2);
+    var startY;
+    if (n === 1) {
+      startY = printPrefs.pos === 'center'
+        ? Math.round((pageH - ticketH) / 2)
+        : Math.round(18 * pxPerMm);
+    } else {
+      startY = Math.round((pageH - gridH) / 2);
+    }
+
+    var p = document.createElement('canvas');
+    p.width = pageW;
+    p.height = pageH;
+    var ctx = p.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, pageW, pageH);
+
+    var gap = Math.round(1.8 * pxPerMm);
+    var tick = Math.round(5.5 * pxPerMm);
+
+    list.forEach(function (tCanvas, idx) {
+      var col = idx % cols;
+      var row = Math.floor(idx / cols);
+      var tx = startX + col * (ticketW + gapX);
+      var ty = startY + row * (ticketH + gapY);
+
+      ctx.drawImage(tCanvas, tx, ty, ticketW, ticketH);
+
+      if (printPrefs.marks) {
+        ctx.save();
+        ctx.strokeStyle = '#cfcfca';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(tx + 1, ty + 1, ticketW - 2, ticketH - 2);
+
+        ctx.strokeStyle = '#6f6f6a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        // Top-left
+        ctx.moveTo(tx - gap - tick, ty); ctx.lineTo(tx - gap, ty);
+        ctx.moveTo(tx, ty - gap - tick); ctx.lineTo(tx, ty - gap);
+        // Top-right
+        ctx.moveTo(tx + ticketW + gap, ty); ctx.lineTo(tx + ticketW + gap + tick, ty);
+        ctx.moveTo(tx + ticketW, ty - gap - tick); ctx.lineTo(tx + ticketW, ty - gap);
+        // Bottom-left
+        ctx.moveTo(tx - gap - tick, ty + ticketH); ctx.lineTo(tx - gap, ty + ticketH);
+        ctx.moveTo(tx, ty + ticketH + gap); ctx.lineTo(tx, ty + ticketH + gap + tick);
+        // Bottom-right
+        ctx.moveTo(tx + ticketW + gap, ty + ticketH); ctx.lineTo(tx + ticketW + gap + tick, ty + ticketH);
+        ctx.moveTo(tx + ticketW, ty + ticketH + gap); ctx.lineTo(tx + ticketW, ty + ticketH + gap + tick);
+        ctx.stroke();
+        ctx.restore();
+      }
+    });
+
+    return p;
+  }
+
+  function refreshPaperPreview() {
+    if (!cachedTicketCanvases.length) return;
+    syncPrintPrefsUI();
+    var activeList = getActivePrintCanvases();
+    var paperCanvas = renderPaperCanvas(activeList);
+    var dataUrl = paperCanvas.toDataURL('image/png');
+    printPreview.src = dataUrl;
+    printDownload.href = dataUrl;
+    lastPrintBlob = null;
+
+    if (paperCanvas.toBlob) {
+      var fname = printDownload.download || 'nyc-parking-ticket-letter.png';
+      paperCanvas.toBlob(function (blob) {
+        lastPrintBlob = blob;
+        var canShareFiles = false;
+        try {
+          if (blob && navigator.canShare && typeof File === 'function') {
+            canShareFiles = navigator.canShare({ files: [new File([blob], fname, { type: 'image/png' })] });
+          }
+        } catch (e) {}
+        printShareImg.hidden = !canShareFiles;
+      }, 'image/png');
+    } else {
+      printShareImg.hidden = true;
+    }
+  }
+
+  function populatePrintGrid() {
+    var activeList = getActivePrintCanvases();
+    printGrid.innerHTML = '';
+    if (!activeList.length) return Promise.resolve();
+    var cols = activeList.length > 1 ? 2 : 1;
+    printGrid.style.setProperty('--print-cols', String(cols));
+    printGrid.classList.toggle('is-single', activeList.length === 1);
+    var decodes = [];
+    activeList.forEach(function (tCanvas) {
+      var item = document.createElement('div');
+      item.className = 'print-grid-item';
+      var im = document.createElement('img');
+      im.alt = 'Printable NYC DOT parking ticket';
+      im.src = tCanvas.toDataURL('image/png');
+      item.appendChild(im);
+      printGrid.appendChild(item);
+      if (im.decode) decodes.push(im.decode().catch(function () {}));
+    });
+    document.body.classList.add('has-print-grid');
+    return Promise.all(decodes);
+  }
+
+  function openPrintModal() {
+    var inIframe = false;
+    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+    printModalDesc.textContent = inIframe
+      ? 'Actual 70 × 57 mm ticket size on printing paper. Print below, Share / Print, Save PNG, or open in your browser.'
+      : 'Actual 70 × 57 mm ticket size on printing paper. Tap Print Paper or Save PNG to print at real size.';
+    printOpenTab.href = buildShareUrl();
+    printOpenTab.hidden = !inIframe;
+    printDownload.classList.toggle('primary', inIframe);
+    printNowBtn.classList.toggle('primary', !inIframe);
+
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(exportAllTicketCanvases).then(function (canvases) {
+      cachedTicketCanvases = canvases;
+      refreshPaperPreview();
+      printModal.classList.add('open');
+    }).catch(function () {
+      toast('Could not prepare paper preview');
+    });
+  }
+
   /* ---- toolbar ---- */
+  btnDeckAdd.addEventListener('click', addTicket);
+  btnDeckDel.addEventListener('click', removeActiveTicket);
   document.getElementById('btn-share').addEventListener('click', shareLink);
   document.getElementById('btn-print').addEventListener('click', function () {
     closeStudio();
-    window.print();
+    openPrintModal();
+  });
+
+  printOptScope.addEventListener('click', function () {
+    printPrefs.scope = printPrefs.scope === 'all' ? 'single' : 'all';
+    refreshPaperPreview();
+  });
+  printOptPaper.addEventListener('click', function () {
+    printPrefs.paper = printPrefs.paper === 'letter' ? 'a4' : 'letter';
+    refreshPaperPreview();
+  });
+  printOptPos.addEventListener('click', function () {
+    printPrefs.pos = printPrefs.pos === 'top' ? 'center' : 'top';
+    refreshPaperPreview();
+  });
+  printOptMarks.addEventListener('click', function () {
+    printPrefs.marks = !printPrefs.marks;
+    refreshPaperPreview();
+  });
+
+  printNowBtn.addEventListener('click', function () {
+    syncPrintPrefsUI();
+    renderAllBitmaps();
+    var didPrint = false;
+    function onBeforePrint() { didPrint = true; }
+    function cleanupGrid() {
+      document.body.classList.remove('has-print-grid');
+      printGrid.innerHTML = '';
+    }
+    window.addEventListener('beforeprint', onBeforePrint, { once: true });
+    window.addEventListener('afterprint', cleanupGrid, { once: true });
+    var inIframe = false;
+    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+
+    populatePrintGrid().then(function () {
+      printModal.classList.remove('open');
+      setTimeout(function () {
+        try { window.print(); } catch (e) {}
+        setTimeout(function () {
+          window.removeEventListener('beforeprint', onBeforePrint);
+          if (!didPrint || inIframe) {
+            cleanupGrid();
+            printModal.classList.add('open');
+            if (!didPrint) {
+              toast('Use Save PNG or Open in Browser to print');
+            }
+          }
+        }, 260);
+      }, 60);
+    });
+  });
+
+  printShareImg.addEventListener('click', function () {
+    if (!lastPrintBlob || !navigator.share || typeof File !== 'function') {
+      toast('Tap Save PNG to download your paper sheet');
+      return;
+    }
+    var fname = printDownload.download || 'nyc-parking-ticket-letter.png';
+    var file = new File([lastPrintBlob], fname, { type: 'image/png' });
+    navigator.share({ files: [file], title: 'NYC DOT Parking Ticket (Actual Size)' }).catch(function () {});
+  });
+  printDownload.addEventListener('click', function () {
+    toast('Print sheet PNG saved');
+  });
+  document.getElementById('print-close').addEventListener('click', function () { printModal.classList.remove('open'); });
+  printModal.addEventListener('click', function (e) {
+    if (e.target === printModal) printModal.classList.remove('open');
   });
 
   document.getElementById('btn-reset').addEventListener('click', function () {
-    if (!confirm('Reset the ticket back to the original?')) return;
+    var promptMsg = tickets.length > 1
+      ? ('Reset all ' + tickets.length + ' tickets back to 1 original ticket?')
+      : 'Reset the ticket back to the original?';
+    if (!confirm(promptMsg)) return;
     try { localStorage.removeItem(STORE); } catch (e) {}
     if (location.hash) history.replaceState(null, '', location.pathname);
     closeStudio();
-    apply(original, true);
+    tickets = [JSON.parse(JSON.stringify(original))];
+    activeTicketIdx = 0;
+    apply(tickets[0], true);
+    fitAll();
+    renderDeckUI();
     toast('Back to the original ticket');
   });
 
@@ -2354,6 +3105,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
   /* ---- boot ---- */
   apply(load(), false);
   fitAll();
+  renderDeckUI();
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   if (window.ResizeObserver) new ResizeObserver(fitAll).observe(ticket);
