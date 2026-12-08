@@ -30,13 +30,18 @@
   src:url('fonts/oswald.woff2') format('woff2');
   font-weight:200 700;font-display:block;
 }
+@font-face{
+  font-family:'Outfit';
+  src:url('fonts/outfit.woff2') format('woff2');
+  font-weight:600;font-display:block;
+}
 
 :root{
-  --paper:#fcfcf7;
-  --ink:#22201d;
-  --label:#52504b;
-  --green:#4db362;
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  --paper:#f7f7f5;
+  --ink:#181816;
+  --label:#1d1d1b;
+  --green:#2c8642;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box}
@@ -74,10 +79,10 @@ body{
   box-shadow:0 6px 0 0 rgba(34,32,29,.6), 0 12px 0 0 rgba(77,179,98,.85);
 }
 .brand-title{
-  font-size:15px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  font-size:15px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
   color:#f1ece0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.brand-title span{color:#8b8478;font-weight:500;letter-spacing:.05em}
+.brand-title span{color:#8b8478;font-weight:600;letter-spacing:.05em}
 
 .tools{display:flex;gap:7px}
 
@@ -86,7 +91,7 @@ button.tool{
   border:1px solid rgba(241,236,224,.16);
   background:rgba(241,236,224,.05);
   color:#e9e3d6;
-  font:inherit;font-size:12.5px;font-weight:500;
+  font:inherit;font-size:12.5px;font-weight:600;
   letter-spacing:.06em;text-transform:uppercase;
   padding:8px 11px;border-radius:8px;cursor:pointer;
   display:inline-flex;align-items:center;gap:6px;
@@ -98,7 +103,7 @@ button.tool:active{transform:translateY(1px)}
 button.tool[aria-pressed="true"]{background:rgba(241,236,224,.9);color:#1b1814;border-color:transparent}
 button.tool.install{background:rgba(86,188,105,.18);border-color:rgba(86,188,105,.55);color:#bdf2c7}
 button.tool.install:hover{background:rgba(86,188,105,.28);border-color:rgba(86,188,105,.8)}
-button.tool[hidden]{display:none}
+[hidden],.s-btn[hidden],.studio-panel[hidden],button.tool[hidden]{display:none!important}
 button.tool svg{
   width:14px;height:14px;stroke:currentColor;fill:none;
   stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;
@@ -125,12 +130,12 @@ button.tool svg{
   overflow:hidden;
   line-height:1.2;
   color:var(--ink);
-  padding:0 0 1.25em;
-  border-radius:.04em;
+  padding:0 0 2.75em;
+  border-radius:0;
   background-color:var(--paper);
   background-image:
     var(--grain),
-    linear-gradient(180deg,#fdfdf9 0%,#fbfbf5 60%,#f8f7f0 100%);
+    linear-gradient(180deg,#fafaf8 0%,#f7f7f5 55%,#f3f3f0 100%);
   background-blend-mode:multiply,normal;
   box-shadow:
     0 1.8em 3.1em rgba(0,0,0,.52),
@@ -149,30 +154,31 @@ button.tool svg{
 /* header */
 .row-top{
   position:relative;
-  min-height:3.85em;
-  padding:.92em 1.4em 0 14.55em;
+  height:3.78em;
+  padding:0 1.4em .22em 14.83em;
   display:flex;
-  align-items:baseline;
+  align-items:flex-end;
 }
 .blackmark{
   position:absolute;
   top:0;
-  left:8.5em;
-  width:2.15em;
-  height:3.85em;
-  background:#181715;
+  left:8.43em;
+  width:2.29em;
+  height:3.78em;
+  background:#161614;
 }
 .tid{
   display:flex;
   align-items:baseline;
-  gap:.42em;
+  gap:.48em;
   min-width:0;
   width:100%;
 }
 .tid-label{
   font-family:'Oswald',sans-serif;
-  font-weight:400;
-  font-size:1.68em;
+  font-weight:300;
+  font-size:1.88em;
+  line-height:1;
   letter-spacing:-.01em;
   color:var(--label);
   white-space:nowrap;
@@ -182,9 +188,9 @@ button.tool svg{
   min-width:0;
 }
 .tid-value{
-  --sx:.6;
+  --sx:.62;
   font-family:'DotGothic16',monospace;
-  font-size:2.35em;
+  font-size:2.45em;
   line-height:.95;
   letter-spacing:-.02em;
   color:var(--ink);
@@ -197,31 +203,32 @@ button.tool svg{
 /* expiration */
 .exp{
   display:grid;
-  grid-template-columns:14.0em 11.7em;
-  column-gap:.45em;
-  padding-left:7.4em;
-  padding-right:1.4em;
-  margin-top:2.45em;
+  grid-template-columns:14.63em 13.0em;
+  column-gap:0;
+  padding-left:7.28em;
+  padding-right:1.0em;
+  margin-top:3.45em;
 }
 .cap{
   font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
   font-weight:700;
-  font-size:1.03em;
-  letter-spacing:-.015em;
+  font-size:1.06em;
+  letter-spacing:-.01em;
   text-transform:uppercase;
   color:var(--label);
   white-space:nowrap;
-  line-height:1.08;
-  margin-bottom:.52em;
+  line-height:1.06;
+  margin-bottom:1.95em;
 }
-.exp-time .cap{padding-left:.7em}
+.exp-time .cap{padding-left:.81em}
+.exp-date .cap{margin-left:-.12em}
 .big{
-  --sx:.72;
+  --sx:.68;
   font-family:'DotGothic16',monospace;
-  font-size:4.65em;
+  font-size:4.85em;
   line-height:.95;
   letter-spacing:-.025em;
-  word-spacing:-.22em;
+  word-spacing:-.18em;
   color:var(--ink);
   white-space:nowrap;
   display:inline-block;
@@ -229,7 +236,7 @@ button.tool svg{
   transform-origin:left top;
 }
 .exp-date .big{
-  --sx:.5;
+  --sx:.45;
   letter-spacing:-.03em;
   word-spacing:0;
 }
@@ -237,52 +244,43 @@ button.tool svg{
 /* divider */
 .divider{
   position:relative;
-  margin:1.72em .95em .35em 1.25em;
-  height:.58em;
-  background:#55534f;
+  margin:2.45em .45em .45em .61em;
+  height:.54em;
+  background:#6b6a66;
 }
 .divider::before{
   content:'';
   position:absolute;
   left:0;
-  bottom:100%;
-  width:4.72em;
-  height:.72em;
-  border:.13em solid #55534f;
-  border-bottom:none;
+  bottom:calc(100% - .08em);
+  width:5.86em;
+  height:1.15em;
+  border:.11em solid #2c2c2a;
   background:var(--paper);
 }
 
 /* 4-up row */
 .grid4{
   display:grid;
-  grid-template-columns:4.25em 7.3em 7.8em 10.85em;
-  padding:0 2.45em 0 3.35em;
+  grid-template-columns:5.0em 8.03em 7.95em 12.1em;
+  padding:0 1.4em 0 2.21em;
 }
 .exp>div,.grid4>div{min-width:0}
 .grid4 .cap{
-  font-size:.94em;
-  letter-spacing:-.015em;
-  margin-bottom:.18em;
+  font-size:1.0em;
+  font-weight:700;
+  letter-spacing:-.01em;
+  margin-bottom:.38em;
 }
-.col-machine .cap{padding-left:.5em}
-.col-amt .cap{padding-left:1.25em}
-.col-start{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  text-align:right;
-}
+.col-area .cap{padding-left:.69em}
+.col-start .cap{padding-left:2.9em}
 .col-start-val-wrap{
-  width:calc(100% - 3.35em);
-  margin-right:3.35em;
-  display:flex;
-  justify-content:flex-end;
+  padding-left:.27em;
 }
 .small{
-  --sx:.57;
+  --sx:.68;
   font-family:'DotGothic16',monospace;
-  font-size:2.48em;
+  font-size:2.32em;
   line-height:1;
   color:var(--ink);
   white-space:nowrap;
@@ -292,13 +290,12 @@ button.tool svg{
   transform-origin:left top;
 }
 .col-amt .small{
-  --sx:.62;
-  word-spacing:-.16em;
+  --sx:.76;
+  word-spacing:-.12em;
 }
 .col-start .small{
-  --sx:.56;
-  word-spacing:-.2em;
-  transform-origin:right top;
+  --sx:.72;
+  word-spacing:-.15em;
 }
 
 /* bitmap canvas overlay */
@@ -308,8 +305,8 @@ button.tool svg{
   width:100%;
   cursor:pointer;
 }
-.exp .bm-field{min-height:4.65em}
-.grid4 .bm-field{min-height:2.45em}
+.exp .bm-field{min-height:4.85em}
+.grid4 .bm-field{min-height:2.32em}
 .bm-field.bm-inline{
   display:inline-block;
   vertical-align:baseline;
@@ -327,7 +324,7 @@ button.tool svg{
 }
 .bm-field[data-bm-align="baseline"] .bm-canvas{
   top:auto;
-  bottom:.22em;
+  bottom:.08em;
 }
 .bm-field.has-bm .bm-edit{
   opacity:0;
@@ -346,7 +343,7 @@ button.tool svg{
   word-spacing:normal;
 }
 .bm-field.is-selected{
-  outline:.11em dashed rgba(86,188,105,.95);
+  outline:.11em dashed rgba(44,134,66,.95);
   outline-offset:.12em;
   border-radius:.08em;
 }
@@ -356,13 +353,13 @@ button.tool svg{
   display:grid;
   grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;
-  gap:.42em;
-  margin:.78em 2.4em 0 1.85em;
+  gap:.55em;
+  margin:1.15em 1.55em 0 1.08em;
 }
 .dotbox{
   position:relative;
-  width:7.75em;
-  height:4.55em;
+  width:8.20em;
+  height:4.80em;
   flex:none;
 }
 .dotlogo{
@@ -376,10 +373,10 @@ button.tool svg{
 .dot-slot{
   appearance:none;
   position:absolute;
-  left:2.8%;
-  right:2.8%;
-  top:29.5%;
-  bottom:3.2%;
+  left:4%;
+  right:4%;
+  top:32%;
+  bottom:4.5%;
   padding:0;
   margin:0;
   border:0;
@@ -393,10 +390,10 @@ button.tool svg{
   transition:background .15s,box-shadow .15s;
 }
 @media (hover:hover){
-  .dot-slot:hover{background:rgba(86,188,105,.12)}
+  .dot-slot:hover{background:rgba(44,134,66,.12)}
 }
 .dot-slot.is-selected{
-  box-shadow:0 0 0 .11em rgba(86,188,105,.95) inset;
+  box-shadow:0 0 0 .11em rgba(44,134,66,.95) inset;
 }
 .dot-photo{
   width:100%;
@@ -414,8 +411,8 @@ button.tool svg{
 .foot-mid{
   font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
   font-weight:700;
-  font-size:.93em;
-  line-height:1.18;
+  font-size:.96em;
+  line-height:1.09;
   letter-spacing:-.015em;
   text-transform:uppercase;
   text-align:center;
@@ -426,34 +423,34 @@ button.tool svg{
   white-space:nowrap;
 }
 .foot-line.is-green{
-  color:#56bc69;
+  color:var(--green);
 }
 .nyc311{
-  border:.22em solid #52504b;
-  padding:.14em .32em;
+  border:.24em solid #42423f;
+  padding:.12em .28em;
   text-align:center;
   line-height:1;
-  color:#52504b;
-  min-width:4.75em;
-  height:4.55em;
+  color:#363633;
+  width:4.92em;
+  height:4.58em;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
 }
 .nyc311 .a{
-  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
-  font-weight:700;
-  font-size:1.3em;
-  line-height:1.02;
+  font-family:'Outfit','Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:600;
+  font-size:1.42em;
+  line-height:1.0;
   letter-spacing:.01em;
   display:block;
 }
 .nyc311 .b{
-  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
-  font-weight:700;
-  font-size:1.72em;
-  line-height:.96;
+  font-family:'Outfit','Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:600;
+  font-size:1.78em;
+  line-height:.94;
   letter-spacing:-.02em;
   display:block;
 }
@@ -582,7 +579,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
 
 .hint{
   display:flex;align-items:flex-start;justify-content:center;gap:7px;
-  font-size:12.5px;letter-spacing:.02em;color:#a09889;
+  font-size:12.5px;font-weight:500;letter-spacing:.02em;color:#a09889;
   max-width:min(93vw,600px);text-align:center;line-height:1.45;
   margin:0;
 }
@@ -591,7 +588,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
   width:13px;height:13px;stroke:#c9c0af;fill:none;
   stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;
 }
-.hint b{color:#dcd4c3;font-weight:500}
+.hint b{color:#dcd4c3;font-weight:700}
 
 .toast{
   position:fixed;left:50%;bottom:20px;transform:translate(-50%,14px);
@@ -711,9 +708,9 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
       <div class="blackmark" aria-hidden="true"></div>
       <div class="tid">
         <span class="tid-label" data-l data-k="idLabel">Ticket ID</span>
-        <div class="tid-val-wrap bm-field bm-inline" data-bm-align="baseline" data-bm-aspect="3.25" data-bm-height="2.25">
+        <div class="tid-val-wrap bm-field bm-inline" data-bm-align="baseline" data-bm-cx="0.65" data-bm-stroke="16" data-bm-height="2.45">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <span class="tid-value bm-edit" data-k="id" data-base="2.35" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Ticket ID">77766</span>
+          <span class="tid-value bm-edit" data-k="id" data-base="2.45" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Ticket ID">77766</span>
         </div>
       </div>
     </div>
@@ -721,16 +718,16 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
     <div class="exp">
       <div class="exp-time">
         <div class="cap" data-l data-k="expTimeLabel">Expiration Time</div>
-        <div class="bm-field" data-bm-align="left" data-bm-aspect="2.96" data-bm-height="4.65">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.675" data-bm-stroke="22.5" data-bm-height="4.85">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="big bm-edit" data-k="expTime" data-base="4.65" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration time">10:00 AM</div>
+          <div class="big bm-edit" data-k="expTime" data-base="4.85" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration time">10:00 AM</div>
         </div>
       </div>
       <div class="exp-date">
         <div class="cap" data-l data-k="expDateLabel">Expiration Date</div>
-        <div class="bm-field" data-bm-align="left" data-bm-aspect="4.62" data-bm-height="4.65">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.445" data-bm-stroke="20.5" data-bm-height="4.85">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="big bm-edit" data-k="expDate" data-base="4.65" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration date">11/23/26</div>
+          <div class="big bm-edit" data-k="expDate" data-base="4.85" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration date">11/23/26</div>
         </div>
       </div>
     </div>
@@ -740,54 +737,53 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
     <div class="grid4">
       <div class="col-area">
         <div class="cap" data-l data-k="areaLabel">Area</div>
-        <div class="bm-field" data-bm-align="left" data-bm-aspect="3.1" data-bm-height="2.45">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.68" data-bm-stroke="20.5" data-bm-height="2.32">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="small bm-edit" data-k="area" data-base="2.48" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Area"></div>
+          <div class="small bm-edit" data-k="area" data-base="2.32" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Area"></div>
         </div>
       </div>
       <div class="col-machine">
         <div class="cap" data-l data-k="machineLabel">Machine#</div>
-        <div class="bm-field" data-bm-align="left" data-bm-aspect="3.25" data-bm-height="2.45">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.68" data-bm-stroke="20.5" data-bm-height="2.32">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="small bm-edit" data-k="machine" data-base="2.48" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Machine number">3249874</div>
+          <div class="small bm-edit" data-k="machine" data-base="2.32" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Machine number">3249874</div>
         </div>
       </div>
       <div class="col-amt">
         <div class="cap" data-l data-k="amtLabel">Amt Paid</div>
-        <div class="bm-field" data-bm-align="left" data-bm-aspect="2.85" data-bm-height="2.45">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.82" data-bm-stroke="20.5" data-bm-height="2.32">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="small bm-edit" data-k="amt" data-base="2.48" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Amount paid">$ 4.00</div>
+          <div class="small bm-edit" data-k="amt" data-base="2.32" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Amount paid">$ 4.00</div>
         </div>
       </div>
       <div class="col-start">
         <div class="cap" data-l data-k="startLabel">Start Time</div>
-        <div class="col-start-val-wrap bm-field" data-bm-align="right" data-bm-aspect="3.2" data-bm-height="2.45">
+        <div class="col-start-val-wrap bm-field" data-bm-align="left" data-bm-cx="0.74" data-bm-stroke="20.5" data-bm-height="2.32">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="small bm-edit" data-k="start" data-base="2.48" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Start time">07:57 AM</div>
+          <div class="small bm-edit" data-k="start" data-base="2.32" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Start time">07:57 AM</div>
         </div>
       </div>
     </div>
 
     <div class="foot">
       <div class="dotbox">
-        <svg class="dotlogo" id="dotlogo" viewBox="0 0 154 90" role="img" aria-label="New York City DOT">
+        <svg class="dotlogo" id="dotlogo" viewBox="0 0 164 96" role="img" aria-label="New York City DOT">
           <defs>
             <mask id="dot-stripes">
-              <rect width="154" height="90" fill="#fff"/>
-              <rect x="0" y="34.0" width="154" height="2.7" fill="#000"/>
-              <rect x="0" y="43.8" width="154" height="2.7" fill="#000"/>
-              <rect x="0" y="53.6" width="154" height="2.7" fill="#000"/>
-              <rect x="0" y="63.4" width="154" height="2.7" fill="#000"/>
-              <rect x="0" y="73.2" width="154" height="2.7" fill="#000"/>
+              <rect width="164" height="96" fill="#fff"/>
+              <rect x="0" y="54.5" width="164" height="2.3" fill="#000"/>
+              <rect x="0" y="60.2" width="164" height="2.3" fill="#000"/>
+              <rect x="0" y="65.9" width="164" height="2.3" fill="#000"/>
+              <rect x="0" y="71.6" width="164" height="2.3" fill="#000"/>
             </mask>
           </defs>
-          <rect x="1.5" y="1.5" width="151" height="87" fill="none" stroke="#52504b" stroke-width="2.2"/>
-          <text x="77" y="19.5" text-anchor="middle" fill="#52504b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" textLength="138" lengthAdjust="spacingAndGlyphs">NEW YORK CITY</text>
-          <line x1="1.5" y1="24.5" x2="152.5" y2="24.5" stroke="#181715" stroke-width="2.2"/>
-          <g class="dot-letters" mask="url(#dot-stripes)" fill="#56bc69" fill-rule="evenodd">
-            <path d="M 8 28.5 H 26 C 43 28.5 52 38 52 55.5 C 52 73 43 83 26 83 H 8 Z M 22 44.5 V 66 H 27 C 30 66 32 62 32 55.5 C 32 49 30 44.5 27 44.5 Z"/>
-            <path d="M 77.5 28.5 C 92 28.5 100 37 100 55.5 C 100 74 92 83 77.5 83 C 63 83 55 74 55 55.5 C 55 37 63 28.5 77.5 28.5 Z M 77.5 44.5 C 74 44.5 73 49 73 55.5 C 73 62 74 66 77.5 66 C 81 66 82 62 82 55.5 C 82 49 81 44.5 77.5 44.5 Z"/>
-            <path d="M 101 28.5 H 146 V 44.5 H 132 V 83 H 115 V 44.5 H 101 Z"/>
+          <rect x="1.5" y="1.5" width="161" height="93" fill="none" stroke="#181715" stroke-width="2.6"/>
+          <text x="82" y="21.5" text-anchor="middle" fill="#181715" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="18.2" textLength="148" lengthAdjust="spacingAndGlyphs">NEW YORK CITY</text>
+          <line x1="1.5" y1="28.5" x2="162.5" y2="28.5" stroke="#181715" stroke-width="2.8"/>
+          <g class="dot-letters" mask="url(#dot-stripes)" fill="#2c8642">
+            <path d="M 8 36 Q 8 33.5 12 33.5 H 35 C 52 33.5 61 44 61 62 C 61 80 52 90.5 35 90.5 H 12 Q 8 90.5 8 88 Z"/>
+            <ellipse cx="87" cy="62" rx="26" ry="28.5"/>
+            <path d="M 111 33.5 H 155 V 55.5 H 142 V 90.5 H 124 V 55.5 H 111 Z"/>
           </g>
         </svg>
         <button class="dot-slot" id="dot-slot" type="button" title="Tap to replace DOT with a photo from your device" aria-label="Replace DOT logo with a picture">
@@ -824,6 +820,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
           <button class="s-btn" type="button" data-font="receipt">Thermal</button>
           <button class="s-btn" type="button" data-font="DotGothic16">Dot Matrix</button>
           <button class="s-btn" type="button" data-font="Oswald">Condensed</button>
+          <button class="s-btn" type="button" data-font="Outfit">Outfit</button>
           <button class="s-btn" type="button" data-font="SpecialElite">Typewriter</button>
           <button class="s-btn" type="button" data-font="sans">Sans Bold</button>
           <button class="s-btn" type="button" data-font="mono">Mono</button>
@@ -833,13 +830,13 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
       <div class="studio-row">
         <span class="studio-lbl">Color</span>
         <div class="swatch-row" id="st-colors">
-          <button class="swatch" type="button" data-color="#22201d" style="background:#22201d" title="Thermal Black"></button>
-          <button class="swatch" type="button" data-color="#52504b" style="background:#52504b" title="Receipt Gray"></button>
-          <button class="swatch" type="button" data-color="#56bc69" style="background:#56bc69" title="DOT Green"></button>
+          <button class="swatch" type="button" data-color="#181816" style="background:#181816" title="Thermal Black"></button>
+          <button class="swatch" type="button" data-color="#1d1d1b" style="background:#1d1d1b" title="Receipt Charcoal"></button>
+          <button class="swatch" type="button" data-color="#2c8642" style="background:#2c8642" title="DOT Green"></button>
           <button class="swatch" type="button" data-color="#5a2a44" style="background:#5a2a44" title="Plum Ink"></button>
           <button class="swatch" type="button" data-color="#1d4ed8" style="background:#1d4ed8" title="Blue Ink"></button>
           <button class="swatch" type="button" data-color="#b91c1c" style="background:#b91c1c" title="Red Ink"></button>
-          <input class="color-pick" id="st-color-pick" type="color" value="#22201d" title="Pick custom color">
+          <input class="color-pick" id="st-color-pick" type="color" value="#181816" title="Pick custom color">
         </div>
         <div class="bright-wrap">
           <button class="s-btn" id="st-darker" type="button" title="Make color darker">Darker</button>
@@ -960,6 +957,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
     receipt: '',
     DotGothic16: "'DotGothic16', monospace",
     Oswald: "'Oswald', sans-serif",
+    Outfit: "'Outfit', 'Helvetica Neue', Helvetica, Arial, sans-serif",
     SpecialElite: "'SpecialElite', monospace",
     sans: "'Helvetica Neue', Helvetica, Arial, sans-serif",
     mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
@@ -978,8 +976,8 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
       var k = el.dataset.k;
       original[k] = el.textContent;
       var isBm = !!el.closest('.bm-field');
-      var baseColor = isBm ? '#22201d' : (el.classList.contains('is-green') ? '#56bc69' : '#52504b');
-      var baseFont = isBm ? 'receipt' : (k === 'idLabel' ? 'Oswald' : 'sans');
+      var baseColor = isBm ? '#181816' : (el.classList.contains('is-green') ? '#2c8642' : '#1d1d1b');
+      var baseFont = isBm ? 'receipt' : (k === 'idLabel' ? 'Oswald' : (k === 'nycLabel' || k === 'nycNum' ? 'Outfit' : 'sans'));
       var parentPx = parseFloat(getComputedStyle(el.parentElement).fontSize) || 16;
       var fbase = parseFloat(getComputedStyle(el).fontSize) / parentPx;
       defaults[k] = {
@@ -1035,7 +1033,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
 
   function adjustHex(hex, bright) {
     var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
-    if (!m) return { css: '#22201d', r: 34, g: 32, b: 29 };
+    if (!m) return { css: '#181816', r: 24, g: 24, b: 22 };
     var n = parseInt(m[1], 16);
     var r = (n >> 16) & 255;
     var g = (n >> 8) & 255;
@@ -1072,58 +1070,521 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
     toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2000);
   }
 
-  /* ---- high-DPI thermal bitmap glyph renderer ---- */
-  var GLYPHS = {
-    '0': ['01110','10001','10011','10101','10101','11001','11001','10001','01110'],
-    '1': ['00100','01100','10100','00100','00100','00100','00100','00100','11111'],
-    '2': ['01110','10001','00001','00001','00110','01000','10000','10000','11111'],
-    '3': ['01110','10001','00001','00001','00110','00001','00001','10001','01110'],
-    '4': ['00010','00110','01010','10010','10010','11111','00010','00010','00010'],
-    '5': ['11111','10000','10000','11110','00001','00001','00001','10001','01110'],
-    '6': ['01110','10001','10000','10000','11110','10001','10001','10001','01110'],
-    '7': ['11111','00001','00001','00010','00010','00100','00100','00100','00100'],
-    '8': ['01110','10001','10001','10001','01110','10001','10001','10001','01110'],
-    '9': ['01110','10001','10001','10001','01111','00001','00001','10001','01110'],
-    'A': ['01110','10001','10001','10001','10001','11111','10001','10001','10001'],
-    'B': ['11110','10001','10001','10001','11110','10001','10001','10001','11110'],
-    'C': ['01110','10001','10000','10000','10000','10000','10000','10001','01110'],
-    'D': ['11100','10010','10001','10001','10001','10001','10001','10010','11100'],
-    'E': ['11111','10000','10000','10000','11110','10000','10000','10000','11111'],
-    'F': ['11111','10000','10000','10000','11110','10000','10000','10000','10000'],
-    'G': ['01110','10001','10000','10000','10111','10001','10001','10001','01110'],
-    'H': ['10001','10001','10001','10001','11111','10001','10001','10001','10001'],
-    'I': ['11111','00100','00100','00100','00100','00100','00100','00100','11111'],
-    'J': ['00111','00010','00010','00010','00010','00010','10010','10010','01100'],
-    'K': ['10001','10010','10100','11000','11000','10100','10010','10001','10001'],
-    'L': ['10000','10000','10000','10000','10000','10000','10000','10000','11111'],
-    'M': ['10001','11011','11011','10101','10101','10001','10001','10001','10001'],
-    'N': ['10001','11001','11001','10101','10101','10011','10011','10001','10001'],
-    'O': ['01110','10001','10001','10001','10001','10001','10001','10001','01110'],
-    'P': ['11110','10001','10001','10001','11110','10000','10000','10000','10000'],
-    'Q': ['01110','10001','10001','10001','10001','10001','10101','10010','01101'],
-    'R': ['11110','10001','10001','10001','11110','10100','10010','10001','10001'],
-    'S': ['01110','10001','10000','10000','01110','00001','00001','10001','01110'],
-    'T': ['11111','00100','00100','00100','00100','00100','00100','00100','00100'],
-    'U': ['10001','10001','10001','10001','10001','10001','10001','10001','01110'],
-    'V': ['10001','10001','10001','10001','10001','10001','01010','01010','00100'],
-    'W': ['10001','10001','10001','10001','10101','10101','11011','11011','10001'],
-    'X': ['10001','10001','01010','01010','00100','01010','01010','10001','10001'],
-    'Y': ['10001','10001','10001','01010','00100','00100','00100','00100','00100'],
-    'Z': ['11111','00001','00010','00010','00100','01000','01000','10000','11111'],
-    '$': ['00100','01111','10100','10100','01110','00101','00101','11110','00100'],
-    '/': ['001','001','001','010','010','010','100','100','100'],
-    ':': ['00','00','11','11','00','11','11','00','00'],
-    '.': ['00','00','00','00','00','00','00','11','11'],
-    ',': ['00','00','00','00','00','00','01','01','10'],
-    '-': ['00000','00000','00000','00000','11111','00000','00000','00000','00000'],
-    '+': ['00000','00000','00100','00100','11111','00100','00100','00000','00000'],
-    '#': ['01010','01010','11111','01010','01010','11111','01010','01010','00000'],
-    '%': ['11001','11001','00010','00010','00100','01000','01000','10011','10011'],
-    '(': ['010','100','100','100','100','100','100','100','010'],
-    ')': ['010','001','001','001','001','001','001','001','010'],
-    '!': ['1','1','1','1','1','1','0','1','1'],
-    '?': ['01110','10001','00001','00010','00100','00100','00000','00100','00100'],
-    ' ': ['00','00','00','00','00','00','00','00','00']
+  /* ---- high-DPI smooth condensed thermal vector glyph renderer ---- */
+  function strokePoly(ctx, pts, close) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    if (close) ctx.closePath();
+    ctx.stroke();
+  }
+
+  function strokeRoundRect(ctx, x1, y1, x2, y2, r) {
+    ctx.beginPath();
+    ctx.moveTo(x1 + r, y1);
+    ctx.lineTo(x2 - r, y1);
+    ctx.quadraticCurveTo(x2, y1, x2, y1 + r);
+    ctx.lineTo(x2, y2 - r);
+    ctx.quadraticCurveTo(x2, y2, x2 - r, y2);
+    ctx.lineTo(x1 + r, y2);
+    ctx.quadraticCurveTo(x1, y2, x1, y2 - r);
+    ctx.lineTo(x1, y1 + r);
+    ctx.quadraticCurveTo(x1, y1, x1 + r, y1);
+    ctx.stroke();
+  }
+
+  var VGLYPHS = {
+    '0': {
+      w: 100,
+      draw: function (ctx, sw) {
+        strokeRoundRect(ctx, 14, 13, 86, 187, 22);
+        ctx.save();
+        ctx.lineWidth = sw * 0.78;
+        ctx.lineCap = 'butt';
+        strokePoly(ctx, [[76, 36], [24, 164]]);
+        ctx.restore();
+      }
+    },
+    '1': {
+      w: 80,
+      draw: function (ctx) {
+        strokePoly(ctx, [[16, 40], [48, 14], [48, 187]]);
+        strokePoly(ctx, [[16, 187], [74, 187]]);
+      }
+    },
+    '2': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(14, 46);
+        ctx.quadraticCurveTo(16, 14, 50, 14);
+        ctx.quadraticCurveTo(86, 14, 86, 48);
+        ctx.lineTo(86, 72);
+        ctx.lineTo(14, 187);
+        ctx.lineTo(88, 187);
+        ctx.stroke();
+      }
+    },
+    '3': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(14, 14);
+        ctx.lineTo(84, 14);
+        ctx.lineTo(44, 92);
+        ctx.lineTo(64, 92);
+        ctx.quadraticCurveTo(86, 92, 86, 120);
+        ctx.lineTo(86, 156);
+        ctx.quadraticCurveTo(86, 187, 50, 187);
+        ctx.quadraticCurveTo(16, 187, 14, 158);
+        ctx.stroke();
+      }
+    },
+    '4': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[70, 14], [12, 134], [88, 134]]);
+        strokePoly(ctx, [[70, 14], [70, 187]]);
+      }
+    },
+    '5': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(84, 14);
+        ctx.lineTo(18, 14);
+        ctx.lineTo(18, 92);
+        ctx.lineTo(62, 92);
+        ctx.quadraticCurveTo(86, 92, 86, 120);
+        ctx.lineTo(86, 156);
+        ctx.quadraticCurveTo(86, 187, 50, 187);
+        ctx.quadraticCurveTo(18, 187, 14, 160);
+        ctx.stroke();
+      }
+    },
+    '6': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(82, 34);
+        ctx.quadraticCurveTo(78, 13, 50, 13);
+        ctx.quadraticCurveTo(14, 13, 14, 46);
+        ctx.lineTo(14, 156);
+        ctx.quadraticCurveTo(14, 187, 50, 187);
+        ctx.quadraticCurveTo(86, 187, 86, 156);
+        ctx.lineTo(86, 122);
+        ctx.quadraticCurveTo(86, 94, 52, 94);
+        ctx.lineTo(14, 94);
+        ctx.stroke();
+      }
+    },
+    '7': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(12, 14);
+        ctx.lineTo(86, 14);
+        ctx.quadraticCurveTo(50, 102, 36, 187);
+        ctx.stroke();
+      }
+    },
+    '8': {
+      w: 100,
+      draw: function (ctx) {
+        strokeRoundRect(ctx, 16, 13, 84, 96, 20);
+        strokeRoundRect(ctx, 14, 96, 86, 187, 22);
+      }
+    },
+    '9': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(86, 102);
+        ctx.lineTo(48, 102);
+        ctx.quadraticCurveTo(14, 102, 14, 72);
+        ctx.lineTo(14, 44);
+        ctx.quadraticCurveTo(14, 13, 50, 13);
+        ctx.quadraticCurveTo(86, 13, 86, 44);
+        ctx.lineTo(86, 156);
+        ctx.quadraticCurveTo(86, 187, 50, 187);
+        ctx.quadraticCurveTo(18, 187, 16, 162);
+        ctx.stroke();
+      }
+    },
+    'A': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[14, 187], [14, 44], [30, 14], [70, 14], [86, 44], [86, 187]]);
+        strokePoly(ctx, [[14, 114], [86, 114]]);
+      }
+    },
+    'B': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(16, 14);
+        ctx.lineTo(62, 14);
+        ctx.quadraticCurveTo(84, 14, 84, 42);
+        ctx.lineTo(84, 68);
+        ctx.quadraticCurveTo(84, 96, 58, 96);
+        ctx.lineTo(16, 96);
+        ctx.lineTo(62, 96);
+        ctx.quadraticCurveTo(86, 96, 86, 126);
+        ctx.lineTo(86, 158);
+        ctx.quadraticCurveTo(86, 187, 60, 187);
+        ctx.lineTo(16, 187);
+        ctx.closePath();
+        ctx.stroke();
+      }
+    },
+    'C': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(84, 44);
+        ctx.quadraticCurveTo(82, 13, 50, 13);
+        ctx.quadraticCurveTo(14, 13, 14, 46);
+        ctx.lineTo(14, 154);
+        ctx.quadraticCurveTo(14, 187, 50, 187);
+        ctx.quadraticCurveTo(82, 187, 84, 156);
+        ctx.stroke();
+      }
+    },
+    'D': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(16, 14);
+        ctx.lineTo(58, 14);
+        ctx.quadraticCurveTo(86, 14, 86, 48);
+        ctx.lineTo(86, 152);
+        ctx.quadraticCurveTo(86, 187, 58, 187);
+        ctx.lineTo(16, 187);
+        ctx.closePath();
+        ctx.stroke();
+      }
+    },
+    'E': {
+      w: 96,
+      draw: function (ctx) {
+        strokePoly(ctx, [[84, 14], [16, 14], [16, 187], [84, 187]]);
+        strokePoly(ctx, [[16, 96], [70, 96]]);
+      }
+    },
+    'F': {
+      w: 96,
+      draw: function (ctx) {
+        strokePoly(ctx, [[84, 14], [16, 14], [16, 187]]);
+        strokePoly(ctx, [[16, 96], [70, 96]]);
+      }
+    },
+    'G': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(84, 44);
+        ctx.quadraticCurveTo(82, 13, 50, 13);
+        ctx.quadraticCurveTo(14, 13, 14, 46);
+        ctx.lineTo(14, 154);
+        ctx.quadraticCurveTo(14, 187, 50, 187);
+        ctx.quadraticCurveTo(86, 187, 86, 154);
+        ctx.lineTo(86, 108);
+        ctx.lineTo(54, 108);
+        ctx.stroke();
+      }
+    },
+    'H': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[14, 14], [14, 187]]);
+        strokePoly(ctx, [[86, 14], [86, 187]]);
+        strokePoly(ctx, [[14, 98], [86, 98]]);
+      }
+    },
+    'I': {
+      w: 60,
+      draw: function (ctx) {
+        strokePoly(ctx, [[12, 14], [48, 14]]);
+        strokePoly(ctx, [[30, 14], [30, 187]]);
+        strokePoly(ctx, [[12, 187], [48, 187]]);
+      }
+    },
+    'J': {
+      w: 92,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(76, 14);
+        ctx.lineTo(76, 154);
+        ctx.quadraticCurveTo(76, 187, 44, 187);
+        ctx.quadraticCurveTo(14, 187, 14, 154);
+        ctx.stroke();
+      }
+    },
+    'K': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[16, 14], [16, 187]]);
+        strokePoly(ctx, [[84, 14], [18, 102], [86, 187]]);
+      }
+    },
+    'L': {
+      w: 94,
+      draw: function (ctx) {
+        strokePoly(ctx, [[16, 14], [16, 187], [84, 187]]);
+      }
+    },
+    'M': {
+      w: 112,
+      draw: function (ctx) {
+        strokePoly(ctx, [[14, 187], [14, 14], [56, 114], [98, 14], [98, 187]]);
+      }
+    },
+    'N': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[14, 187], [14, 14], [86, 187], [86, 14]]);
+      }
+    },
+    'O': {
+      w: 100,
+      draw: function (ctx) {
+        strokeRoundRect(ctx, 14, 13, 86, 187, 22);
+      }
+    },
+    'P': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(16, 187);
+        ctx.lineTo(16, 14);
+        ctx.lineTo(60, 14);
+        ctx.quadraticCurveTo(86, 14, 86, 46);
+        ctx.lineTo(86, 72);
+        ctx.quadraticCurveTo(86, 104, 60, 104);
+        ctx.lineTo(16, 104);
+        ctx.stroke();
+      }
+    },
+    'Q': {
+      w: 100,
+      draw: function (ctx) {
+        strokeRoundRect(ctx, 14, 13, 86, 187, 22);
+        strokePoly(ctx, [[56, 142], [88, 190]]);
+      }
+    },
+    'R': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(16, 187);
+        ctx.lineTo(16, 14);
+        ctx.lineTo(60, 14);
+        ctx.quadraticCurveTo(86, 14, 86, 44);
+        ctx.lineTo(86, 70);
+        ctx.quadraticCurveTo(86, 100, 60, 100);
+        ctx.lineTo(16, 100);
+        ctx.stroke();
+        strokePoly(ctx, [[52, 100], [86, 187]]);
+      }
+    },
+    'S': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(84, 42);
+        ctx.quadraticCurveTo(82, 13, 50, 13);
+        ctx.quadraticCurveTo(16, 13, 16, 44);
+        ctx.lineTo(16, 70);
+        ctx.quadraticCurveTo(16, 96, 50, 98);
+        ctx.quadraticCurveTo(86, 100, 86, 130);
+        ctx.lineTo(86, 158);
+        ctx.quadraticCurveTo(86, 187, 50, 187);
+        ctx.quadraticCurveTo(16, 187, 14, 156);
+        ctx.stroke();
+      }
+    },
+    'T': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[10, 14], [90, 14]]);
+        strokePoly(ctx, [[50, 14], [50, 187]]);
+      }
+    },
+    'U': {
+      w: 100,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(14, 14);
+        ctx.lineTo(14, 154);
+        ctx.quadraticCurveTo(14, 187, 50, 187);
+        ctx.quadraticCurveTo(86, 187, 86, 154);
+        ctx.lineTo(86, 14);
+        ctx.stroke();
+      }
+    },
+    'V': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[12, 14], [50, 187], [88, 14]]);
+      }
+    },
+    'W': {
+      w: 116,
+      draw: function (ctx) {
+        strokePoly(ctx, [[12, 14], [32, 187], [58, 92], [84, 187], [104, 14]]);
+      }
+    },
+    'X': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[14, 14], [86, 187]]);
+        strokePoly(ctx, [[86, 14], [14, 187]]);
+      }
+    },
+    'Y': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[14, 14], [50, 102], [86, 14]]);
+        strokePoly(ctx, [[50, 102], [50, 187]]);
+      }
+    },
+    'Z': {
+      w: 100,
+      draw: function (ctx) {
+        strokePoly(ctx, [[14, 14], [86, 14], [14, 187], [86, 187]]);
+      }
+    },
+    '$': {
+      w: 100,
+      draw: function (ctx, sw) {
+        ctx.beginPath();
+        ctx.moveTo(82, 46);
+        ctx.quadraticCurveTo(80, 22, 50, 22);
+        ctx.quadraticCurveTo(18, 22, 18, 48);
+        ctx.lineTo(18, 72);
+        ctx.quadraticCurveTo(18, 96, 50, 98);
+        ctx.quadraticCurveTo(84, 100, 84, 128);
+        ctx.lineTo(84, 150);
+        ctx.quadraticCurveTo(84, 176, 50, 176);
+        ctx.quadraticCurveTo(18, 176, 16, 150);
+        ctx.stroke();
+        ctx.save();
+        ctx.lineWidth = sw * 0.78;
+        strokePoly(ctx, [[50, 10], [50, 190]]);
+        ctx.restore();
+      }
+    },
+    '/': {
+      w: 78,
+      draw: function (ctx, sw) {
+        ctx.save();
+        ctx.lineWidth = sw * 0.88;
+        strokePoly(ctx, [[64, 12], [14, 188]]);
+        ctx.restore();
+      }
+    },
+    ':': {
+      w: 38,
+      draw: function (ctx) {
+        ctx.fillRect(10, 56, 18, 30);
+        ctx.fillRect(10, 140, 18, 30);
+      }
+    },
+    '.': {
+      w: 34,
+      draw: function (ctx) {
+        ctx.fillRect(8, 164, 18, 28);
+      }
+    },
+    ',': {
+      w: 38,
+      draw: function (ctx) {
+        ctx.fillRect(10, 162, 16, 20);
+        ctx.save();
+        ctx.lineWidth = 10;
+        strokePoly(ctx, [[22, 174], [12, 196]]);
+        ctx.restore();
+      }
+    },
+    '-': {
+      w: 84,
+      draw: function (ctx) {
+        strokePoly(ctx, [[14, 100], [70, 100]]);
+      }
+    },
+    '+': {
+      w: 92,
+      draw: function (ctx) {
+        strokePoly(ctx, [[12, 100], [80, 100]]);
+        strokePoly(ctx, [[46, 58], [46, 142]]);
+      }
+    },
+    '#': {
+      w: 100,
+      draw: function (ctx, sw) {
+        ctx.save();
+        ctx.lineWidth = sw * 0.78;
+        strokePoly(ctx, [[34, 18], [26, 182]]);
+        strokePoly(ctx, [[74, 18], [66, 182]]);
+        strokePoly(ctx, [[12, 72], [88, 72]]);
+        strokePoly(ctx, [[10, 128], [86, 128]]);
+        ctx.restore();
+      }
+    },
+    '%': {
+      w: 104,
+      draw: function (ctx, sw) {
+        strokeRoundRect(ctx, 12, 16, 40, 68, 10);
+        strokeRoundRect(ctx, 62, 132, 90, 184, 10);
+        ctx.save();
+        ctx.lineWidth = sw * 0.78;
+        strokePoly(ctx, [[82, 16], [22, 184]]);
+        ctx.restore();
+      }
+    },
+    '(': {
+      w: 58,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(46, 14);
+        ctx.quadraticCurveTo(14, 100, 46, 187);
+        ctx.stroke();
+      }
+    },
+    ')': {
+      w: 58,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(12, 14);
+        ctx.quadraticCurveTo(44, 100, 12, 187);
+        ctx.stroke();
+      }
+    },
+    '!': {
+      w: 40,
+      draw: function (ctx) {
+        strokePoly(ctx, [[20, 14], [20, 130]]);
+        ctx.fillRect(11, 162, 18, 28);
+      }
+    },
+    '?': {
+      w: 96,
+      draw: function (ctx) {
+        ctx.beginPath();
+        ctx.moveTo(16, 46);
+        ctx.quadraticCurveTo(18, 14, 50, 14);
+        ctx.quadraticCurveTo(84, 14, 84, 48);
+        ctx.lineTo(84, 68);
+        ctx.quadraticCurveTo(84, 96, 50, 106);
+        ctx.lineTo(50, 136);
+        ctx.stroke();
+        ctx.fillRect(41, 162, 18, 28);
+      }
+    },
+    ' ': {
+      w: 74,
+      draw: function () {}
+    }
   };
 
   function renderBitmap(fieldEl) {
@@ -1144,8 +1605,9 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
 
     var text = plain(editEl).toUpperCase();
     var emPx = parseFloat(getComputedStyle(ticket).fontSize) || 16;
-    var hEm = parseFloat(fieldEl.dataset.bmHeight) || 2.45;
-    var aspect = parseFloat(fieldEl.dataset.bmAspect) || 3.0;
+    var hEm = parseFloat(fieldEl.dataset.bmHeight) || 2.32;
+    var cxRatio = parseFloat(fieldEl.dataset.bmCx) || 0.68;
+    var sw = parseFloat(fieldEl.dataset.bmStroke) || 16;
     var targetH = Math.max(10, hEm * emPx * st.size);
     var availW = fieldEl.clientWidth || (targetH * 6);
 
@@ -1156,27 +1618,26 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
       return;
     }
 
-    var rows = 9;
-    var gapCols = 1.1;
-    var totalCols = 0;
+    var gapUnits = 15;
+    var totalUnits = 0;
     for (var i = 0; i < text.length; i++) {
-      var g = GLYPHS[text[i]] || GLYPHS[' '];
-      totalCols += g[0].length;
-      if (i < text.length - 1) totalCols += gapCols;
+      var g = VGLYPHS[text[i]] || VGLYPHS[' '];
+      totalUnits += g.w;
+      if (i < text.length - 1) totalUnits += gapUnits;
     }
 
-    var ph = targetH / rows;
-    var pw = (targetH / aspect) / 5;
-    var rawW = totalCols * pw;
+    var sy = targetH / 200;
+    var sx = sy * cxRatio;
+    var rawW = totalUnits * sx;
     if (rawW > availW && availW > 0 && st.size <= 1.01) {
       var shrink = availW / rawW;
-      pw *= shrink;
-      if (shrink < 0.72) ph *= (shrink / 0.72);
+      sx *= shrink;
+      if (shrink < 0.72) sy *= (shrink / 0.72);
       rawW = availW;
     }
-    var drawH = rows * ph;
+    var drawH = 200 * sy;
 
-    var dpr = Math.max(window.devicePixelRatio || 1, 2.5);
+    var dpr = Math.max(window.devicePixelRatio || 1, 3);
     canvas.width = Math.ceil(rawW * dpr);
     canvas.height = Math.ceil(drawH * dpr);
     canvas.style.width = rawW.toFixed(2) + 'px';
@@ -1187,26 +1648,21 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
     ctx.clearRect(0, 0, rawW, drawH);
 
     var rgb = adjustHex(st.color, st.bright);
-    var bleed = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.22)';
+    ctx.strokeStyle = rgb.css;
+    ctx.fillStyle = rgb.css;
+    ctx.lineWidth = sw;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
 
-    var curCol = 0;
+    var curU = 0;
     for (var ci = 0; ci < text.length; ci++) {
-      var glyph = GLYPHS[text[ci]] || GLYPHS[' '];
-      var cols = glyph[0].length;
-      for (var r = 0; r < rows; r++) {
-        var rowStr = glyph[r];
-        for (var c = 0; c < cols; c++) {
-          if (rowStr[c] === '1') {
-            var x = (curCol + c) * pw;
-            var y = r * ph;
-            ctx.fillStyle = bleed;
-            ctx.fillRect(x - pw * 0.08, y - ph * 0.05, pw * 1.18, ph * 1.12);
-            ctx.fillStyle = rgb.css;
-            ctx.fillRect(x, y, pw * 1.04, ph * 1.03);
-          }
-        }
-      }
-      curCol += cols + gapCols;
+      var glyph = VGLYPHS[text[ci]] || VGLYPHS[' '];
+      ctx.save();
+      ctx.translate(curU * sx, 0);
+      ctx.scale(sx, sy);
+      glyph.draw(ctx, sw);
+      ctx.restore();
+      curU += glyph.w + gapUnits;
     }
 
     fieldEl.classList.add('has-bm');
@@ -1373,7 +1829,7 @@ div[contenteditable].small{display:inline-block;min-width:1em;min-height:1em}
       if (match) matchedSwatch = true;
       sw.classList.toggle('active', match);
     });
-    colorPick.value = /^#[0-9a-f]{6}$/i.test(st.color) ? st.color : '#22201d';
+    colorPick.value = /^#[0-9a-f]{6}$/i.test(st.color) ? st.color : '#181816';
     brightSlider.value = String(st.bright);
     sizeVal.textContent = Math.round(st.size * 100) + '%';
   }

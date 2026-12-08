@@ -1,10 +1,11 @@
-const CACHE_NAME = 'nyc-ticket-pwa-v1';
+const CACHE_NAME = 'nyc-ticket-pwa-v4';
 const CORE_ASSETS = [
   './',
   'index.html',
   'manifest.json',
   'fonts/dotgothic16.woff2',
   'fonts/oswald.woff2',
+  'fonts/outfit.woff2',
   'fonts/specialelite.woff2',
   'icons/icon.svg',
   'icons/apple-touch-icon.png',
