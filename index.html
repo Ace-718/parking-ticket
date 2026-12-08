@@ -745,7 +745,7 @@ a.s-btn{text-decoration:none}
 @media (max-width:560px){
   .bar{padding:12px 14px 4px}
   .brand-title{font-size:13px}
-  button.tool{padding:7px 9px;font-size:11.5px}
+  button.tool{padding:8px 11px;min-height:38px;min-width:38px;justify-content:center;font-size:11.5px}
   button.tool span{display:none}
   button.tool.install span{display:inline}
   .stage{padding:4px 10px 18px;gap:12px}
@@ -2490,6 +2490,7 @@ a.s-btn{text-decoration:none}
   var printPrefs = { paper: 'letter', pos: 'top', marks: true, scope: 'all' };
   var cachedTicketCanvases = [];
   var lastPrintBlob = null;
+  var lastPrintUrl = '';
 
   var PAPER_SPECS = {
     letter: {
@@ -2561,7 +2562,7 @@ a.s-btn{text-decoration:none}
     var tRect = ticket.getBoundingClientRect();
     var wPx = Math.max(1, tRect.width);
     var hPx = Math.max(1, tRect.height);
-    var outW = 1400;
+    var outW = 1050;
     var S = outW / wPx;
     var outH = Math.round(hPx * S);
 
@@ -2614,23 +2615,83 @@ a.s-btn{text-decoration:none}
     }
 
     var jobs = [];
-    var svgClone = dotLogo.cloneNode(true);
-    if (dotLogo.classList.contains('has-photo')) {
-      var dl = svgClone.querySelector('.dot-letters');
-      if (dl) dl.setAttribute('opacity', '0');
-    }
-    svgClone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    var svgStr = new XMLSerializer().serializeToString(svgClone);
-    var svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-    var svgUrl = URL.createObjectURL(svgBlob);
     var dotRect = dotLogo.getBoundingClientRect();
+    (function drawDotBox() {
+      var bx = (dotRect.left - tRect.left) * S;
+      var by = (dotRect.top - tRect.top) * S;
+      var bw = dotRect.width * S;
+      var bh = dotRect.height * S;
+      var sx = bw / 164;
+      var sy = bh / 96;
 
-    jobs.push(loadImg(svgUrl).then(function (im) {
-      ctx.drawImage(im, (dotRect.left - tRect.left) * S, (dotRect.top - tRect.top) * S, dotRect.width * S, dotRect.height * S);
-      URL.revokeObjectURL(svgUrl);
-    }).catch(function () {
-      URL.revokeObjectURL(svgUrl);
-    }));
+      if (!dotLogo.classList.contains('has-photo')) {
+        var dotC = document.createElement('canvas');
+        dotC.width = Math.max(1, Math.round(bw));
+        dotC.height = Math.max(1, Math.round(bh));
+        var dctx = dotC.getContext('2d');
+        dctx.scale(dotC.width / 164, dotC.height / 96);
+        dctx.fillStyle = '#2c8642';
+
+        dctx.beginPath();
+        dctx.moveTo(8, 36);
+        dctx.quadraticCurveTo(8, 33.5, 12, 33.5);
+        dctx.lineTo(35, 33.5);
+        dctx.bezierCurveTo(52, 33.5, 61, 44, 61, 62);
+        dctx.bezierCurveTo(61, 80, 52, 90.5, 35, 90.5);
+        dctx.lineTo(12, 90.5);
+        dctx.quadraticCurveTo(8, 90.5, 8, 88);
+        dctx.closePath();
+        dctx.fill();
+
+        dctx.beginPath();
+        dctx.ellipse(87, 62, 26, 28.5, 0, 0, Math.PI * 2);
+        dctx.fill();
+
+        dctx.beginPath();
+        dctx.moveTo(111, 33.5);
+        dctx.lineTo(155, 33.5);
+        dctx.lineTo(155, 55.5);
+        dctx.lineTo(142, 55.5);
+        dctx.lineTo(142, 90.5);
+        dctx.lineTo(124, 90.5);
+        dctx.lineTo(124, 55.5);
+        dctx.lineTo(111, 55.5);
+        dctx.closePath();
+        dctx.fill();
+
+        dctx.globalCompositeOperation = 'destination-out';
+        dctx.fillStyle = '#000000';
+        [54.5, 60.2, 65.9, 71.6].forEach(function (stripeY) {
+          dctx.fillRect(0, stripeY, 164, 2.3);
+        });
+        ctx.drawImage(dotC, bx, by, bw, bh);
+      }
+
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.scale(sx, sy);
+      ctx.strokeStyle = '#181715';
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(1.5, 1.5, 161, 93);
+
+      ctx.beginPath();
+      ctx.lineWidth = 2.8;
+      ctx.moveTo(1.5, 28.5);
+      ctx.lineTo(162.5, 28.5);
+      ctx.stroke();
+
+      ctx.fillStyle = '#181715';
+      ctx.font = "800 18.2px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      var tw = ctx.measureText('NEW YORK CITY').width || 148;
+      ctx.save();
+      ctx.translate(82, 21.5);
+      ctx.scale(148 / tw, 1);
+      ctx.fillText('NEW YORK CITY', 0, 0);
+      ctx.restore();
+      ctx.restore();
+    })();
 
     if (dotImgData) {
       var slotRect = dotSlot.getBoundingClientRect();
@@ -2734,7 +2795,7 @@ a.s-btn{text-decoration:none}
   function renderPaperCanvas(ticketCanvases) {
     var list = Array.isArray(ticketCanvases) ? ticketCanvases : [ticketCanvases];
     var spec = PAPER_SPECS[printPrefs.paper];
-    var dpi = 300;
+    var dpi = 250;
     var pxPerMm = dpi / 25.4;
     var pageW = Math.round(spec.wMm * pxPerMm);
     var pageH = Math.round(spec.hMm * pxPerMm);
@@ -2807,13 +2868,37 @@ a.s-btn{text-decoration:none}
     return p;
   }
 
+  function populatePrintGrid() {
+    var activeList = getActivePrintCanvases();
+    printGrid.innerHTML = '';
+    if (!activeList.length) return;
+    var cols = activeList.length > 1 ? 2 : 1;
+    printGrid.style.setProperty('--print-cols', String(cols));
+    printGrid.classList.toggle('is-single', activeList.length === 1);
+    activeList.forEach(function (tCanvas) {
+      var item = document.createElement('div');
+      item.className = 'print-grid-item';
+      var im = document.createElement('img');
+      im.alt = 'Printable NYC DOT parking ticket';
+      im.src = tCanvas.toDataURL('image/png');
+      item.appendChild(im);
+      printGrid.appendChild(item);
+      if (im.decode) im.decode().catch(function () {});
+    });
+  }
+
   function refreshPaperPreview() {
     if (!cachedTicketCanvases.length) return;
     syncPrintPrefsUI();
+    populatePrintGrid();
     var activeList = getActivePrintCanvases();
     var paperCanvas = renderPaperCanvas(activeList);
     var dataUrl = paperCanvas.toDataURL('image/png');
     printPreview.src = dataUrl;
+    if (lastPrintUrl) {
+      URL.revokeObjectURL(lastPrintUrl);
+      lastPrintUrl = '';
+    }
     printDownload.href = dataUrl;
     lastPrintBlob = null;
 
@@ -2821,6 +2906,10 @@ a.s-btn{text-decoration:none}
       var fname = printDownload.download || 'nyc-parking-ticket-letter.png';
       paperCanvas.toBlob(function (blob) {
         lastPrintBlob = blob;
+        if (blob) {
+          lastPrintUrl = URL.createObjectURL(blob);
+          printDownload.href = lastPrintUrl;
+        }
         var canShareFiles = false;
         try {
           if (blob && navigator.canShare && typeof File === 'function') {
@@ -2832,28 +2921,6 @@ a.s-btn{text-decoration:none}
     } else {
       printShareImg.hidden = true;
     }
-  }
-
-  function populatePrintGrid() {
-    var activeList = getActivePrintCanvases();
-    printGrid.innerHTML = '';
-    if (!activeList.length) return Promise.resolve();
-    var cols = activeList.length > 1 ? 2 : 1;
-    printGrid.style.setProperty('--print-cols', String(cols));
-    printGrid.classList.toggle('is-single', activeList.length === 1);
-    var decodes = [];
-    activeList.forEach(function (tCanvas) {
-      var item = document.createElement('div');
-      item.className = 'print-grid-item';
-      var im = document.createElement('img');
-      im.alt = 'Printable NYC DOT parking ticket';
-      im.src = tCanvas.toDataURL('image/png');
-      item.appendChild(im);
-      printGrid.appendChild(item);
-      if (im.decode) decodes.push(im.decode().catch(function () {}));
-    });
-    document.body.classList.add('has-print-grid');
-    return Promise.all(decodes);
   }
 
   function openPrintModal() {
@@ -2903,36 +2970,68 @@ a.s-btn{text-decoration:none}
     refreshPaperPreview();
   });
 
+  function closePrintModal() {
+    printModal.classList.remove('open');
+    document.body.classList.remove('has-print-grid');
+  }
+
+  window.addEventListener('afterprint', function () {
+    document.body.classList.remove('has-print-grid');
+  });
+
   printNowBtn.addEventListener('click', function () {
-    syncPrintPrefsUI();
-    renderAllBitmaps();
-    var didPrint = false;
-    function onBeforePrint() { didPrint = true; }
-    function cleanupGrid() {
-      document.body.classList.remove('has-print-grid');
-      printGrid.innerHTML = '';
-    }
-    window.addEventListener('beforeprint', onBeforePrint, { once: true });
-    window.addEventListener('afterprint', cleanupGrid, { once: true });
     var inIframe = false;
     try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+    var isIOSAltBrowser = isIOS && /CriOS|FxiOS|EdgiOS/i.test(ua || '');
 
-    populatePrintGrid().then(function () {
-      printModal.classList.remove('open');
-      setTimeout(function () {
-        try { window.print(); } catch (e) {}
-        setTimeout(function () {
-          window.removeEventListener('beforeprint', onBeforePrint);
-          if (!didPrint || inIframe) {
-            cleanupGrid();
-            printModal.classList.add('open');
-            if (!didPrint) {
-              toast('Use Save PNG or Open in Browser to print');
-            }
+    if (isIOS && (isStandaloneMode() || isIOSAltBrowser || inIframe)) {
+      if (lastPrintBlob && navigator.canShare && typeof File === 'function') {
+        var iosFname = printDownload.download || 'nyc-parking-ticket-letter.png';
+        var iosFile = new File([lastPrintBlob], iosFname, { type: 'image/png' });
+        try {
+          if (navigator.canShare({ files: [iosFile] })) {
+            navigator.share({ files: [iosFile] }).catch(function (err) {
+              if (err && err.name !== 'AbortError') toast('Tap Save PNG or Open in Browser to print');
+            });
+            return;
           }
-        }, 260);
-      }, 60);
-    });
+        } catch (e) {}
+      }
+      if (isStandaloneMode() || isIOSAltBrowser) {
+        toast('Tap Save PNG or Share to print from Safari');
+        return;
+      }
+    }
+
+    syncPrintPrefsUI();
+    renderAllBitmaps();
+    document.body.classList.add('has-print-grid');
+
+    var didPrint = false;
+    function onBeforePrint() { didPrint = true; }
+    window.addEventListener('beforeprint', onBeforePrint, { once: true });
+
+    try { window.print(); } catch (e) {}
+
+    if (inIframe) {
+      setTimeout(function () {
+        window.removeEventListener('beforeprint', onBeforePrint);
+        if (!didPrint) {
+          document.body.classList.remove('has-print-grid');
+          if (lastPrintBlob && navigator.canShare && typeof File === 'function') {
+            var fname = printDownload.download || 'nyc-parking-ticket-letter.png';
+            var file = new File([lastPrintBlob], fname, { type: 'image/png' });
+            try {
+              if (navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file] }).catch(function () {});
+                return;
+              }
+            } catch (e) {}
+          }
+          toast('Tap Save PNG or Open in Browser to print');
+        }
+      }, 260);
+    }
   });
 
   printShareImg.addEventListener('click', function () {
@@ -2942,14 +3041,18 @@ a.s-btn{text-decoration:none}
     }
     var fname = printDownload.download || 'nyc-parking-ticket-letter.png';
     var file = new File([lastPrintBlob], fname, { type: 'image/png' });
-    navigator.share({ files: [file], title: 'NYC DOT Parking Ticket (Actual Size)' }).catch(function () {});
+    navigator.share({ files: [file] }).catch(function (err) {
+      if (err && err.name !== 'AbortError') {
+        toast('Tap Save PNG or Open in Browser to print');
+      }
+    });
   });
   printDownload.addEventListener('click', function () {
     toast('Print sheet PNG saved');
   });
-  document.getElementById('print-close').addEventListener('click', function () { printModal.classList.remove('open'); });
+  document.getElementById('print-close').addEventListener('click', closePrintModal);
   printModal.addEventListener('click', function (e) {
-    if (e.target === printModal) printModal.classList.remove('open');
+    if (e.target === printModal) closePrintModal();
   });
 
   document.getElementById('btn-reset').addEventListener('click', function () {
