@@ -35,12 +35,17 @@
   src:url('fonts/outfit.woff2') format('woff2');
   font-weight:600;font-display:block;
 }
+@font-face{
+  font-family:'Archivo Narrow';
+  src:url('fonts/archivonarrow.woff2') format('woff2');
+  font-weight:400 700;font-display:block;
+}
 
 :root{
   --paper:#f7f7f5;
   --ink:#181816;
   --label:#1d1d1b;
-  --green:#2c8642;
+  --green:#3f824e;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
@@ -189,30 +194,30 @@ button.tool svg{
 /* header */
 .row-top{
   position:relative;
-  height:3.78em;
-  padding:0 1.4em .22em 14.83em;
+  height:3.82em;
+  padding:0 1.4em .15em 14.75em;
   display:flex;
   align-items:flex-end;
 }
 .blackmark{
   position:absolute;
   top:0;
-  left:8.43em;
-  width:2.29em;
-  height:3.78em;
+  left:8.55em;
+  width:2.20em;
+  height:3.74em;
   background:#161614;
 }
 .tid{
   display:flex;
   align-items:baseline;
-  gap:.48em;
+  gap:.45em;
   min-width:0;
   width:100%;
 }
 .tid-label{
   font-family:'Oswald',sans-serif;
-  font-weight:300;
-  font-size:1.88em;
+  font-weight:400;
+  font-size:2.02em;
   line-height:1;
   letter-spacing:-.01em;
   color:var(--label);
@@ -223,9 +228,9 @@ button.tool svg{
   min-width:0;
 }
 .tid-value{
-  --sx:.62;
+  --sx:.60;
   font-family:'DotGothic16',monospace;
-  font-size:2.45em;
+  font-size:2.50em;
   line-height:.95;
   letter-spacing:-.02em;
   color:var(--ink);
@@ -238,29 +243,29 @@ button.tool svg{
 /* expiration */
 .exp{
   display:grid;
-  grid-template-columns:14.63em 13.0em;
+  grid-template-columns:14.05em 12.60em;
   column-gap:0;
-  padding-left:7.28em;
+  padding-left:7.45em;
   padding-right:1.0em;
-  margin-top:3.45em;
+  margin-top:2.95em;
 }
 .cap{
-  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
-  font-weight:700;
-  font-size:1.06em;
-  letter-spacing:-.01em;
+  font-family:'Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:500;
+  font-size:1.48em;
+  letter-spacing:0;
   text-transform:uppercase;
   color:var(--label);
   white-space:nowrap;
-  line-height:1.06;
-  margin-bottom:1.95em;
+  line-height:1.02;
+  margin-bottom:1.65em;
 }
-.exp-time .cap{padding-left:.81em}
-.exp-date .cap{margin-left:-.12em}
+.exp-time .cap{padding-left:.82em}
+.exp-date .cap{margin-left:-.08em}
 .big{
-  --sx:.68;
+  --sx:.655;
   font-family:'DotGothic16',monospace;
-  font-size:4.85em;
+  font-size:4.75em;
   line-height:.95;
   letter-spacing:-.025em;
   word-spacing:-.18em;
@@ -271,7 +276,7 @@ button.tool svg{
   transform-origin:left top;
 }
 .exp-date .big{
-  --sx:.45;
+  --sx:.405;
   letter-spacing:-.03em;
   word-spacing:0;
 }
@@ -279,43 +284,44 @@ button.tool svg{
 /* divider */
 .divider{
   position:relative;
-  margin:2.45em .45em .45em .61em;
-  height:.54em;
-  background:#6b6a66;
+  margin:1.45em .90em .38em 1.16em;
+  height:.98em;
+  background:#777672;
 }
 .divider::before{
   content:'';
   position:absolute;
   left:0;
-  bottom:calc(100% - .08em);
-  width:5.86em;
-  height:1.15em;
-  border:.11em solid #2c2c2a;
-  background:var(--paper);
+  bottom:.04em;
+  width:6.84em;
+  height:1.62em;
+  border:.12em solid #222220;
+  background:transparent;
 }
 
 /* 4-up row */
 .grid4{
   display:grid;
-  grid-template-columns:5.0em 8.03em 7.95em 12.1em;
-  padding:0 1.4em 0 2.21em;
+  grid-template-columns:5.30em 7.90em 7.85em 11.75em;
+  padding:0 1.2em 0 2.00em;
 }
 .exp>div,.grid4>div{min-width:0}
 .grid4 .cap{
-  font-size:1.0em;
-  font-weight:700;
-  letter-spacing:-.01em;
-  margin-bottom:.38em;
+  font-size:1.32em;
+  font-weight:500;
+  letter-spacing:0;
+  margin-bottom:.30em;
 }
-.col-area .cap{padding-left:.69em}
-.col-start .cap{padding-left:2.9em}
+.col-area .cap{padding-left:1.30em}
+.col-amt .cap{padding-left:.25em}
+.col-start .cap{padding-left:3.00em}
 .col-start-val-wrap{
-  padding-left:.27em;
+  padding-left:0;
 }
 .small{
-  --sx:.68;
+  --sx:.62;
   font-family:'DotGothic16',monospace;
-  font-size:2.32em;
+  font-size:2.45em;
   line-height:1;
   color:var(--ink);
   white-space:nowrap;
@@ -325,11 +331,11 @@ button.tool svg{
   transform-origin:left top;
 }
 .col-amt .small{
-  --sx:.76;
+  --sx:.80;
   word-spacing:-.12em;
 }
 .col-start .small{
-  --sx:.72;
+  --sx:.71;
   word-spacing:-.15em;
 }
 
@@ -340,8 +346,8 @@ button.tool svg{
   width:100%;
   cursor:pointer;
 }
-.exp .bm-field{min-height:4.85em}
-.grid4 .bm-field{min-height:2.32em}
+.exp .bm-field{min-height:4.75em}
+.grid4 .bm-field{min-height:2.45em}
 .bm-field.bm-inline{
   display:inline-block;
   vertical-align:baseline;
@@ -388,13 +394,13 @@ button.tool svg{
   display:grid;
   grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;
-  gap:.55em;
-  margin:1.15em 1.55em 0 1.08em;
+  gap:.32em;
+  margin:.75em 1.65em 0 1.55em;
 }
 .dotbox{
   position:relative;
-  width:8.20em;
-  height:4.80em;
+  width:7.95em;
+  height:4.84em;
   flex:none;
 }
 .dotlogo{
@@ -444,48 +450,52 @@ button.tool svg{
   object-fit:cover;
 }
 .foot-mid{
-  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-family:'Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;
   font-weight:700;
-  font-size:.96em;
-  line-height:1.09;
-  letter-spacing:-.015em;
+  font-size:1em;
+  line-height:.94;
+  letter-spacing:0;
   text-transform:uppercase;
   text-align:center;
 }
 .foot-line{
   display:block;
-  color:var(--label);
+  color:#161614;
+  font-size:1.32em;
+  font-weight:700;
   white-space:nowrap;
 }
 .foot-line.is-green{
   color:var(--green);
+  font-weight:500;
 }
 .nyc311{
-  border:.24em solid #42423f;
-  padding:.12em .28em;
+  border:.32em solid #444441;
+  padding:.04em .08em;
   text-align:center;
   line-height:1;
-  color:#363633;
-  width:4.92em;
-  height:4.58em;
+  color:#3c3c39;
+  width:4.75em;
+  height:4.78em;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
+  gap:0;
 }
 .nyc311 .a{
   font-family:'Outfit','Helvetica Neue',Helvetica,Arial,sans-serif;
   font-weight:600;
-  font-size:1.42em;
-  line-height:1.0;
+  font-size:1.72em;
+  line-height:.90;
   letter-spacing:.01em;
   display:block;
 }
 .nyc311 .b{
   font-family:'Outfit','Helvetica Neue',Helvetica,Arial,sans-serif;
   font-weight:600;
-  font-size:1.78em;
-  line-height:.94;
+  font-size:2.14em;
+  line-height:.86;
   letter-spacing:-.02em;
   display:block;
 }
@@ -834,9 +844,9 @@ a.s-btn{text-decoration:none}
       <div class="blackmark" aria-hidden="true"></div>
       <div class="tid">
         <span class="tid-label" data-l data-k="idLabel">Ticket ID</span>
-        <div class="tid-val-wrap bm-field bm-inline" data-bm-align="baseline" data-bm-cx="0.65" data-bm-stroke="16" data-bm-height="2.45">
+        <div class="tid-val-wrap bm-field bm-inline" data-bm-align="baseline" data-bm-cx="0.60" data-bm-stroke="25.5" data-bm-height="2.50">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <span class="tid-value bm-edit" data-k="id" data-base="2.45" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Ticket ID">77766</span>
+          <span class="tid-value bm-edit" data-k="id" data-base="2.50" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Ticket ID">77766</span>
         </div>
       </div>
     </div>
@@ -844,16 +854,16 @@ a.s-btn{text-decoration:none}
     <div class="exp">
       <div class="exp-time">
         <div class="cap" data-l data-k="expTimeLabel">Expiration Time</div>
-        <div class="bm-field" data-bm-align="left" data-bm-cx="0.675" data-bm-stroke="22.5" data-bm-height="4.85">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.655" data-bm-stroke="29.5" data-bm-height="4.75">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="big bm-edit" data-k="expTime" data-base="4.85" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration time">10:00 AM</div>
+          <div class="big bm-edit" data-k="expTime" data-base="4.75" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration time">10:00 AM</div>
         </div>
       </div>
       <div class="exp-date">
         <div class="cap" data-l data-k="expDateLabel">Expiration Date</div>
-        <div class="bm-field" data-bm-align="left" data-bm-cx="0.445" data-bm-stroke="20.5" data-bm-height="4.85">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.405" data-bm-stroke="27.5" data-bm-height="4.75">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="big bm-edit" data-k="expDate" data-base="4.85" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration date">11/23/26</div>
+          <div class="big bm-edit" data-k="expDate" data-base="4.75" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Expiration date">11/23/26</div>
         </div>
       </div>
     </div>
@@ -863,30 +873,30 @@ a.s-btn{text-decoration:none}
     <div class="grid4">
       <div class="col-area">
         <div class="cap" data-l data-k="areaLabel">Area</div>
-        <div class="bm-field" data-bm-align="left" data-bm-cx="0.68" data-bm-stroke="20.5" data-bm-height="2.32">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.62" data-bm-stroke="26.5" data-bm-height="2.45">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="small bm-edit" data-k="area" data-base="2.32" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Area"></div>
+          <div class="small bm-edit" data-k="area" data-base="2.45" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Area"></div>
         </div>
       </div>
       <div class="col-machine">
         <div class="cap" data-l data-k="machineLabel">Machine#</div>
-        <div class="bm-field" data-bm-align="left" data-bm-cx="0.68" data-bm-stroke="20.5" data-bm-height="2.32">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.57" data-bm-stroke="26.5" data-bm-height="2.45">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="small bm-edit" data-k="machine" data-base="2.32" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Machine number">3249874</div>
+          <div class="small bm-edit" data-k="machine" data-base="2.45" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Machine number">3249874</div>
         </div>
       </div>
       <div class="col-amt">
         <div class="cap" data-l data-k="amtLabel">Amt Paid</div>
-        <div class="bm-field" data-bm-align="left" data-bm-cx="0.82" data-bm-stroke="20.5" data-bm-height="2.32">
+        <div class="bm-field" data-bm-align="left" data-bm-cx="0.80" data-bm-stroke="26.5" data-bm-height="2.45">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="small bm-edit" data-k="amt" data-base="2.32" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Amount paid">$ 4.00</div>
+          <div class="small bm-edit" data-k="amt" data-base="2.45" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Amount paid">$ 4.00</div>
         </div>
       </div>
       <div class="col-start">
         <div class="cap" data-l data-k="startLabel">Start Time</div>
-        <div class="col-start-val-wrap bm-field" data-bm-align="left" data-bm-cx="0.74" data-bm-stroke="20.5" data-bm-height="2.32">
+        <div class="col-start-val-wrap bm-field" data-bm-align="left" data-bm-cx="0.71" data-bm-stroke="26.5" data-bm-height="2.45">
           <canvas class="bm-canvas" aria-hidden="true"></canvas>
-          <div class="small bm-edit" data-k="start" data-base="2.32" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Start time">07:57 AM</div>
+          <div class="small bm-edit" data-k="start" data-base="2.45" spellcheck="false" autocorrect="off" autocapitalize="off" role="textbox" aria-label="Start time">07:57 AM</div>
         </div>
       </div>
     </div>
@@ -897,19 +907,19 @@ a.s-btn{text-decoration:none}
           <defs>
             <mask id="dot-stripes">
               <rect width="164" height="96" fill="#fff"/>
-              <rect x="0" y="54.5" width="164" height="2.3" fill="#000"/>
-              <rect x="0" y="60.2" width="164" height="2.3" fill="#000"/>
-              <rect x="0" y="65.9" width="164" height="2.3" fill="#000"/>
-              <rect x="0" y="71.6" width="164" height="2.3" fill="#000"/>
+              <rect x="0" y="53.6" width="164" height="1.85" fill="#000"/>
+              <rect x="0" y="58.6" width="164" height="1.85" fill="#000"/>
+              <rect x="0" y="63.6" width="164" height="1.85" fill="#000"/>
+              <rect x="0" y="68.6" width="164" height="1.85" fill="#000"/>
             </mask>
           </defs>
           <rect x="1.5" y="1.5" width="161" height="93" fill="none" stroke="#181715" stroke-width="2.6"/>
-          <text x="82" y="21.5" text-anchor="middle" fill="#181715" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="18.2" textLength="148" lengthAdjust="spacingAndGlyphs">NEW YORK CITY</text>
-          <line x1="1.5" y1="28.5" x2="162.5" y2="28.5" stroke="#181715" stroke-width="2.8"/>
-          <g class="dot-letters" mask="url(#dot-stripes)" fill="#2c8642">
-            <path d="M 8 36 Q 8 33.5 12 33.5 H 35 C 52 33.5 61 44 61 62 C 61 80 52 90.5 35 90.5 H 12 Q 8 90.5 8 88 Z"/>
-            <ellipse cx="87" cy="62" rx="26" ry="28.5"/>
-            <path d="M 111 33.5 H 155 V 55.5 H 142 V 90.5 H 124 V 55.5 H 111 Z"/>
+          <text x="82" y="20.6" text-anchor="middle" fill="#181715" font-family="'Archivo Narrow', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="600" font-size="18.2" textLength="149" lengthAdjust="spacingAndGlyphs">NEW YORK CITY</text>
+          <line x1="6.5" y1="26.8" x2="157.5" y2="26.8" stroke="#181715" stroke-width="2.6"/>
+          <g class="dot-letters" mask="url(#dot-stripes)" fill="#3f824e">
+            <path d="M 6.5 35 Q 6.5 32.5 10.5 32.5 H 30 C 46 32.5 53.5 43.5 53.5 61.5 C 53.5 79.5 46 90.5 30 90.5 H 10.5 Q 6.5 90.5 6.5 88 Z"/>
+            <ellipse cx="82" cy="61.5" rx="24.5" ry="29"/>
+            <path d="M 110.5 32.5 H 157.5 V 53.0 H 147.5 V 90.5 H 120.5 V 53.0 H 110.5 Z"/>
           </g>
         </svg>
         <button class="dot-slot" id="dot-slot" type="button" title="Tap to replace DOT with a photo from your device" aria-label="Replace DOT logo with a picture">
@@ -1119,6 +1129,7 @@ a.s-btn{text-decoration:none}
     DotGothic16: "'DotGothic16', monospace",
     Oswald: "'Oswald', sans-serif",
     Outfit: "'Outfit', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    ArchivoNarrow: "'Archivo Narrow', 'Helvetica Neue', Helvetica, Arial, sans-serif",
     SpecialElite: "'SpecialElite', monospace",
     sans: "'Helvetica Neue', Helvetica, Arial, sans-serif",
     mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
@@ -1139,8 +1150,8 @@ a.s-btn{text-decoration:none}
       var k = el.dataset.k;
       original[k] = el.textContent;
       var isBm = !!el.closest('.bm-field');
-      var baseColor = isBm ? '#181816' : (el.classList.contains('is-green') ? '#2c8642' : '#1d1d1b');
-      var baseFont = isBm ? 'receipt' : (k === 'idLabel' ? 'Oswald' : (k === 'nycLabel' || k === 'nycNum' ? 'Outfit' : 'sans'));
+      var baseColor = isBm ? '#181816' : (el.classList.contains('is-green') ? '#3f824e' : '#161614');
+      var baseFont = isBm ? 'receipt' : (k === 'idLabel' ? 'Oswald' : (k === 'nycLabel' || k === 'nycNum' ? 'Outfit' : 'ArchivoNarrow'));
       var parentPx = parseFloat(getComputedStyle(el.parentElement).fontSize) || 16;
       var fbase = parseFloat(getComputedStyle(el).fontSize) / parentPx;
       defaults[k] = {
@@ -1293,11 +1304,14 @@ a.s-btn{text-decoration:none}
       w: 100,
       draw: function (ctx) {
         ctx.beginPath();
-        ctx.moveTo(14, 14);
-        ctx.lineTo(84, 14);
-        ctx.lineTo(44, 92);
-        ctx.lineTo(64, 92);
-        ctx.quadraticCurveTo(86, 92, 86, 120);
+        ctx.moveTo(16, 42);
+        ctx.quadraticCurveTo(18, 13, 50, 13);
+        ctx.quadraticCurveTo(84, 13, 84, 44);
+        ctx.lineTo(84, 66);
+        ctx.quadraticCurveTo(84, 96, 52, 96);
+        ctx.lineTo(36, 96);
+        ctx.lineTo(54, 96);
+        ctx.quadraticCurveTo(86, 96, 86, 126);
         ctx.lineTo(86, 156);
         ctx.quadraticCurveTo(86, 187, 50, 187);
         ctx.quadraticCurveTo(16, 187, 14, 158);
@@ -1346,9 +1360,9 @@ a.s-btn{text-decoration:none}
       w: 100,
       draw: function (ctx) {
         ctx.beginPath();
-        ctx.moveTo(12, 14);
+        ctx.moveTo(14, 14);
         ctx.lineTo(86, 14);
-        ctx.quadraticCurveTo(50, 102, 36, 187);
+        ctx.quadraticCurveTo(64, 96, 36, 187);
         ctx.stroke();
       }
     },
@@ -1378,8 +1392,8 @@ a.s-btn{text-decoration:none}
     'A': {
       w: 100,
       draw: function (ctx) {
-        strokePoly(ctx, [[14, 187], [14, 44], [30, 14], [70, 14], [86, 44], [86, 187]]);
-        strokePoly(ctx, [[14, 114], [86, 114]]);
+        strokePoly(ctx, [[14, 187], [14, 46], [34, 14], [66, 14], [86, 46], [86, 187]]);
+        strokePoly(ctx, [[14, 118], [86, 118]]);
       }
     },
     'B': {
@@ -1500,7 +1514,7 @@ a.s-btn{text-decoration:none}
     'M': {
       w: 112,
       draw: function (ctx) {
-        strokePoly(ctx, [[14, 187], [14, 14], [56, 114], [98, 14], [98, 187]]);
+        strokePoly(ctx, [[14, 187], [14, 14], [56, 148], [98, 14], [98, 187]]);
       }
     },
     'N': {
@@ -1746,7 +1760,7 @@ a.s-btn{text-decoration:none}
       }
     },
     ' ': {
-      w: 74,
+      w: 56,
       draw: function () {}
     }
   };
@@ -2589,17 +2603,15 @@ a.s-btn{text-decoration:none}
     if (divider) {
       var dR = divider.getBoundingClientRect();
       var emPx = parseFloat(getComputedStyle(ticket).fontSize) || 16;
-      ctx.fillStyle = getComputedStyle(divider).backgroundColor || '#6b6a66';
+      ctx.fillStyle = getComputedStyle(divider).backgroundColor || '#777672';
       ctx.fillRect((dR.left - tRect.left) * S, (dR.top - tRect.top) * S, dR.width * S, dR.height * S);
 
-      var boxW = 5.86 * emPx * S;
-      var boxH = 1.15 * emPx * S;
-      var bw = 0.11 * emPx * S;
+      var boxW = 6.84 * emPx * S;
+      var boxH = 1.62 * emPx * S;
+      var bw = 0.12 * emPx * S;
       var bx = (dR.left - tRect.left) * S;
-      var by = (dR.top - tRect.top) * S - boxH + 0.08 * emPx * S;
-      ctx.fillStyle = '#f7f7f5';
-      ctx.fillRect(bx, by, boxW, boxH);
-      ctx.strokeStyle = '#2c2c2a';
+      var by = (dR.top - tRect.top + dR.height) * S - boxH - 0.04 * emPx * S;
+      ctx.strokeStyle = '#222220';
       ctx.lineWidth = bw;
       ctx.strokeRect(bx + bw / 2, by + bw / 2, boxW - bw, boxH - bw);
     }
@@ -2630,39 +2642,39 @@ a.s-btn{text-decoration:none}
         dotC.height = Math.max(1, Math.round(bh));
         var dctx = dotC.getContext('2d');
         dctx.scale(dotC.width / 164, dotC.height / 96);
-        dctx.fillStyle = '#2c8642';
+        dctx.fillStyle = '#3f824e';
 
         dctx.beginPath();
-        dctx.moveTo(8, 36);
-        dctx.quadraticCurveTo(8, 33.5, 12, 33.5);
-        dctx.lineTo(35, 33.5);
-        dctx.bezierCurveTo(52, 33.5, 61, 44, 61, 62);
-        dctx.bezierCurveTo(61, 80, 52, 90.5, 35, 90.5);
-        dctx.lineTo(12, 90.5);
-        dctx.quadraticCurveTo(8, 90.5, 8, 88);
+        dctx.moveTo(6.5, 35);
+        dctx.quadraticCurveTo(6.5, 32.5, 10.5, 32.5);
+        dctx.lineTo(30, 32.5);
+        dctx.bezierCurveTo(46, 32.5, 53.5, 43.5, 53.5, 61.5);
+        dctx.bezierCurveTo(53.5, 79.5, 46, 90.5, 30, 90.5);
+        dctx.lineTo(10.5, 90.5);
+        dctx.quadraticCurveTo(6.5, 90.5, 6.5, 88);
         dctx.closePath();
         dctx.fill();
 
         dctx.beginPath();
-        dctx.ellipse(87, 62, 26, 28.5, 0, 0, Math.PI * 2);
+        dctx.ellipse(82, 61.5, 24.5, 29, 0, 0, Math.PI * 2);
         dctx.fill();
 
         dctx.beginPath();
-        dctx.moveTo(111, 33.5);
-        dctx.lineTo(155, 33.5);
-        dctx.lineTo(155, 55.5);
-        dctx.lineTo(142, 55.5);
-        dctx.lineTo(142, 90.5);
-        dctx.lineTo(124, 90.5);
-        dctx.lineTo(124, 55.5);
-        dctx.lineTo(111, 55.5);
+        dctx.moveTo(110.5, 32.5);
+        dctx.lineTo(157.5, 32.5);
+        dctx.lineTo(157.5, 53.0);
+        dctx.lineTo(147.5, 53.0);
+        dctx.lineTo(147.5, 90.5);
+        dctx.lineTo(120.5, 90.5);
+        dctx.lineTo(120.5, 53.0);
+        dctx.lineTo(110.5, 53.0);
         dctx.closePath();
         dctx.fill();
 
         dctx.globalCompositeOperation = 'destination-out';
         dctx.fillStyle = '#000000';
-        [54.5, 60.2, 65.9, 71.6].forEach(function (stripeY) {
-          dctx.fillRect(0, stripeY, 164, 2.3);
+        [53.6, 58.6, 63.6, 68.6].forEach(function (stripeY) {
+          dctx.fillRect(0, stripeY, 164, 1.85);
         });
         ctx.drawImage(dotC, bx, by, bw, bh);
       }
@@ -2675,19 +2687,19 @@ a.s-btn{text-decoration:none}
       ctx.strokeRect(1.5, 1.5, 161, 93);
 
       ctx.beginPath();
-      ctx.lineWidth = 2.8;
-      ctx.moveTo(1.5, 28.5);
-      ctx.lineTo(162.5, 28.5);
+      ctx.lineWidth = 2.6;
+      ctx.moveTo(6.5, 26.8);
+      ctx.lineTo(157.5, 26.8);
       ctx.stroke();
 
       ctx.fillStyle = '#181715';
-      ctx.font = "800 18.2px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+      ctx.font = "600 18.2px 'Archivo Narrow', 'Helvetica Neue', Helvetica, Arial, sans-serif";
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
-      var tw = ctx.measureText('NEW YORK CITY').width || 148;
+      var tw = ctx.measureText('NEW YORK CITY').width || 149;
       ctx.save();
-      ctx.translate(82, 21.5);
-      ctx.scale(148 / tw, 1);
+      ctx.translate(82, 20.6);
+      ctx.scale(149 / tw, 1);
       ctx.fillText('NEW YORK CITY', 0, 0);
       ctx.restore();
       ctx.restore();

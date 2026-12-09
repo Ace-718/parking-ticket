@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyc-ticket-pwa-v9';
+const CACHE_NAME = 'nyc-ticket-pwa-v12';
 const CORE_ASSETS = [
   './',
   'index.html',
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   'fonts/dotgothic16.woff2',
   'fonts/oswald.woff2',
   'fonts/outfit.woff2',
+  'fonts/archivonarrow.woff2',
   'fonts/specialelite.woff2',
   'icons/icon.svg',
   'icons/apple-touch-icon.png',
